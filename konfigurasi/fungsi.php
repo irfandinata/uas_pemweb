@@ -162,6 +162,28 @@ function tanggal_valid(string $nilai): bool
     return $tanggal !== false && $tanggal->format('Y-m-d') === $nilai;
 }
 
+/** Error message for a new password and its confirmation, or null when both are fine. */
+function galat_kata_sandi_baru(string $kata_sandi, string $konfirmasi): ?string
+{
+    if (strlen($kata_sandi) < 8) {
+        return 'Kata sandi minimal 8 karakter.';
+    }
+    if (strlen($kata_sandi) > 72) {
+        return 'Kata sandi maksimal 72 karakter.';
+    }
+    if ($kata_sandi !== $konfirmasi) {
+        return 'Konfirmasi kata sandi tidak sama.';
+    }
+    return null;
+}
+
+/** Raw (untrimmed) password field from $_POST. */
+function input_kata_sandi(string $nama): string
+{
+    $nilai = $_POST[$nama] ?? '';
+    return is_string($nilai) ? $nilai : '';
+}
+
 /** The subcategory belongs to the category (spec §4, rule 10). */
 function pasangan_kategori_valid(string $kategori, string $subkategori): bool
 {
