@@ -147,6 +147,7 @@ Single PHP array in `fungsi.php`, emitted to JS as JSON so form and server canno
 - Output escaped with `htmlspecialchars` helper `e()`.
 - CSRF token on every POST form; actions accept POST only.
 - Session cookie `httponly`, `samesite=Lax`.
+- Locks use plain `SELECT … FOR UPDATE` (no `FOR UPDATE OF`) so the app also runs on MariaDB/XAMPP.
 - Spec has no "aktif" column, so users are not deleted when they own data (FK); the user page
   lists users and adds media accounts.
 
@@ -160,8 +161,8 @@ Single PHP array in `fungsi.php`, emitted to JS as JSON so form and server canno
 | 3 | DB connection, CSRF, validators, categories, guards (`konfigurasi/`, `pemeriksaan/`) | `feat(core): …` | done |
 | 4 | Register, login, logout (POST + CSRF), `index.php` redirect | `feat(auth): …` | done |
 | 5 | Mahasiswa: add, list + search, detail, edit/resubmit, delete | `feat(pengajuan): …` | done |
-| 6 | Mahasiswa dashboard + profile | `feat(mahasiswa): …` | dashboard counts done; latest list + profile open |
-| 7 | Media: list + filters (kategori, tingkat, tanggal, status), detail, reject | `feat(verifikasi): …` |
+| 6 | Mahasiswa dashboard (counts, rejected alert, latest 5) + profile (name, e-mail with password check, password) | `feat(mahasiswa): …` | done |
+| 7 | Media: list + filters (kategori, tingkat, tanggal kegiatan range, status, search), detail, reject | `feat(verifikasi): …` | done (publish form comes with phase 8) |
 | 8 | Media: publish + add links, `publikasi.php` list | `feat(publikasi): …` |
 | 9 | Media: users page (list, add media account) | `feat(pengguna): …` |
 | 10 | Media dashboard + `laporan.php` (by kategori, tingkat, periode; printable) | `feat(laporan): …` | dashboard counts done; charts + report open |
