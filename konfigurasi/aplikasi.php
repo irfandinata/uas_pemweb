@@ -10,7 +10,10 @@ const NAMA_APLIKASI = 'RAMS';
 const NAMA_LENGKAP_APLIKASI = 'Recognition and Achievement Management System';
 const DIR_AKAR = __DIR__ . '/..';
 
-date_default_timezone_set('Asia/Jakarta');
+/** Time zone of the campus; also applied to the MySQL session in konfigurasi/basis_data.php. */
+const ZONA_WAKTU = 'Asia/Jakarta';
+
+date_default_timezone_set(ZONA_WAKTU);
 
 if (session_status() === PHP_SESSION_NONE) {
     session_name('RAMSSESSID');

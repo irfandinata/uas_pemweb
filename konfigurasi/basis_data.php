@@ -38,6 +38,9 @@ function db(): mysqli
             (int) $konfigurasi['port']
         );
         $koneksi->set_charset('utf8mb4');
+        // Use the app's time zone (konfigurasi/aplikasi.php) for NOW() / CURRENT_TIMESTAMP too,
+        // so times written by MySQL and by PHP agree whatever the server's own zone is.
+        $koneksi->query("SET time_zone = '" . date('P') . "'");
     } catch (mysqli_sql_exception $galat) {
         error_log('RAMS: database connection failed: ' . $galat->getMessage());
         http_response_code(500);
