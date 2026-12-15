@@ -15,6 +15,66 @@ const ZONA_WAKTU = 'Asia/Makassar';
 
 date_default_timezone_set(ZONA_WAKTU);
 
+/** The request came over HTTPS (proxy headers are not trusted). */
+function https_aktif(): bool
+{
+    return (!empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off')
+        || (int) ($_SERVER['SERVER_PORT'] ?? 0) === 443;
+}
+
+/**
+ * Development mode: the PHP built-in server, or a direct request from this machine (Laragon on
+ * localhost). Everywhere else errors are logged, never shown, so paths and SQL stay private.
+ */
+function mode_pengembangan(): bool
+{
+    if (PHP_SAPI === 'cli-server') {
+        return true;
+    }
+    $dari_mesin_ini = in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true);
+    $lewat_proksi   = isset($_SERVER['HTTP_X_FORWARDED_FOR']) || isset($_SERVER['HTTP_FORWARDED']);
+    return $dari_mesin_ini && !$lewat_proksi;
+}
+
+/** Per-request nonce that lets the app's own inline <script> blocks pass the CSP. */
+function csp_nonce(): string
+{
+    static $nonce = null;
+    return $nonce ??= base64_encode(random_bytes(16));
+}
+
+if (PHP_SAPI !== 'cli') {
+    if (!mode_pengembangan()) {
+        ini_set('display_errors', '0');
+        ini_set('log_errors', '1');
+        set_exception_handler(static function (Throwable $galat): void {
+            error_log('RAMS: ' . $galat);
+            if (!headers_sent()) {
+                http_response_code(500);
+                header('Content-Type: text/plain; charset=utf-8');
+            }
+            echo 'Terjadi kesalahan pada server. Silakan coba lagi nanti.';
+        });
+    }
+
+    if (!headers_sent()) {
+        // Scripts: own files and nonce-tagged inline blocks only. Styles allow inline because
+        // ApexCharts and SweetAlert2 set style attributes at runtime; Google Fonts serves the
+        // template's DM Sans / Jost (imported by aset/vendor/bvite/css/style.min.css).
+        header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-" . csp_nonce() . "'; "
+            . "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; "
+            . "font-src 'self' data: https://fonts.gstatic.com; "
+            . "connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
+        header('X-Frame-Options: DENY');
+        header('X-Content-Type-Options: nosniff');
+        header('Referrer-Policy: same-origin');
+        header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()');
+        if (https_aktif()) {
+            header('Strict-Transport-Security: max-age=15552000');
+        }
+    }
+}
+
 if (session_status() === PHP_SESSION_NONE) {
     session_name('RAMSSESSID');
     session_set_cookie_params([
@@ -22,7 +82,7 @@ if (session_status() === PHP_SESSION_NONE) {
         'path'     => '/',
         'httponly' => true,
         'samesite' => 'Lax',
-        'secure'   => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'secure'   => https_aktif(),
     ]);
     session_start();
 }
