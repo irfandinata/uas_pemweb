@@ -13,8 +13,8 @@ wajib_post('daftar.php');
 $nama       = input('nama_lengkap');
 $nim        = input('nomor_identitas');
 $surel      = mb_strtolower(input('surel'));
-$kata_sandi = is_string($_POST['kata_sandi'] ?? null) ? $_POST['kata_sandi'] : '';
-$konfirmasi = is_string($_POST['konfirmasi_kata_sandi'] ?? null) ? $_POST['konfirmasi_kata_sandi'] : '';
+$kata_sandi = input_kata_sandi('kata_sandi');
+$konfirmasi = input_kata_sandi('konfirmasi_kata_sandi');
 
 $galat = [];
 
@@ -36,12 +36,8 @@ if ($surel === '') {
     $galat[] = 'Format surel tidak valid.';
 }
 
-if (strlen($kata_sandi) < 8) {
-    $galat[] = 'Kata sandi minimal 8 karakter.';
-} elseif (strlen($kata_sandi) > 72) {
-    $galat[] = 'Kata sandi maksimal 72 karakter.';
-} elseif ($kata_sandi !== $konfirmasi) {
-    $galat[] = 'Konfirmasi kata sandi tidak sama.';
+if (($galat_sandi = galat_kata_sandi_baru($kata_sandi, $konfirmasi)) !== null) {
+    $galat[] = $galat_sandi;
 }
 
 if ($galat === []) {
