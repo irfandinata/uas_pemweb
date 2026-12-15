@@ -33,12 +33,31 @@ are copied into `aset/vendor/bvite/`:
 | From template `src/assets/` | Used for |
 |---|---|
 | `css/style.min.css` | Whole theme (layout, sidebar, cards, forms) |
-| `bundles/libscripts.bundle.js` | Bootstrap + jQuery base |
-| `js/main.js` | Sidebar toggle, theme switch |
+| `bundles/libscripts.bundle.js` | Bootstrap + jQuery + ApexCharts + PureCounter |
 | `bundles/dataTables.bundle.js`, `css/dataTables.min.css` | Lists (pengajuan, pengguna) |
-| `bundles/apexcharts.bundle.js` | Dashboard / report charts |
 | `bundles/sweetalert2.bundle.js`, `css/sweetalert2.min.css` | Delete / reject confirmations |
-| `fonts/`, needed `images/` (favicon, logo, login image) | Branding |
+| `fonts/fontawesome-webfont.*`, `images/login-img.png` | Icon font referenced by the CSS, auth illustration |
+
+The template's `js/main.js` is **not** used: it throws when the demo settings panel is absent.
+Its useful parts (sidebar toggle, light/dark theme, tooltips, `initApexChart`) live in
+`aset/js/skrip.js`. Icons are inline SVG (`komponen/ikon.php`), the logo is `aset/gambar/logo.svg`.
+
+Layout contract — a page sets these before including the components:
+
+| Variable | Used by | Meaning |
+|---|---|---|
+| `$judul_halaman` | `kepala.php` | Browser tab title |
+| `$tata_letak` | `kepala.php`, `kaki.php` | `'aplikasi'` (default) or `'auth'` |
+| `$css_tambahan` / `$js_tambahan` | `kepala.php` / `kaki.php` | `'datatables'`, `'sweetalert2'` |
+| `$menu_aktif` | `navigasi.php` | Active sidebar key |
+| `$remah` | `navigasi.php` | Breadcrumb `[['Label', 'path.php' or null], …]` |
+| `$aksi_header` | `navigasi.php` | Trusted HTML on the right of the page header |
+| `$skrip_halaman` | `kaki.php` | Trusted inline JS for the page |
+
+Order: `require konfigurasi/aplikasi.php` → guards → `kepala.php` → `navigasi.php` (not on
+auth pages) → content → `kaki.php`. The logged-in user is `$_SESSION['pengguna']` with keys
+`id`, `nama`, `surel`, `peran` (`pengguna_masuk()`). `<form data-konfirmasi="…">` asks for
+confirmation (SweetAlert2 when loaded, otherwise `confirm()`).
 
 Page mapping (template page → RAMS page):
 
@@ -66,6 +85,7 @@ index.php                      redirect by role / to masuk.php
 masuk.php  daftar.php  keluar.php
 autentikasi.php                login handler
 proses_daftar.php              registration handler
+konfigurasi/aplikasi.php (+)   bootstrap: session, base url, url()/aset()/e(), flash
 konfigurasi/basis_data.php     mysqli connection (gitignored)
 konfigurasi/basis_data.contoh.php (+)
 konfigurasi/fungsi.php (+)     helpers: e(), csrf, flash, redirect, category list, validators
@@ -75,7 +95,7 @@ mahasiswa/ dasbor, pengajuan, tambah_pengajuan, ubah_pengajuan, detail_pengajuan
 media/     dasbor, pengajuan, detail_pengajuan, publikasi, pengguna, laporan
 aksi/      simpan_pengajuan, ubah_pengajuan, hapus_pengajuan, tolak_pengajuan, simpan_publikasi,
            ubah_profil (+), simpan_pengguna (+)
-komponen/  kepala, navigasi, kaki
+komponen/  kepala, navigasi, kaki, pesan (+ flash), ikon (+ inline SVG)
 aset/css/gaya.css  aset/js/skrip.js  aset/vendor/bvite/ (+)
 basis_data/rams.sql            schema + seed (one media account, sample mahasiswa)
 docs/PLANNING.md  README.md
@@ -130,12 +150,12 @@ Single PHP array in `fungsi.php`, emitted to JS as JSON so form and server canno
 
 ## 8. Work phases (one commit per item)
 
-| Phase | Deliverable | Commit |
-|---|---|---|
-| 0 | `git init`, `.gitignore`, `.claude/rules/git-commits.md`, README | `chore(repo): …` |
-| 1 | `basis_data/rams.sql` (spec schema + seed) | `feat(db): …` |
-| 2 | Copy BVite assets, `komponen/` layout, `gaya.css`, branding | `feat(ui): …` |
-| 3 | Config, helpers, guards (`konfigurasi/`, `pemeriksaan/`) | `feat(core): …` |
+| Phase | Deliverable | Commit | Status |
+|---|---|---|---|
+| 0 | `git init`, `.gitignore`, `.claude/rules/git-commits.md`, README | `chore(repo): …` | done |
+| 1 | `basis_data/rams.sql` (spec schema + seed) | `feat(db): …` | done |
+| 2 | `konfigurasi/aplikasi.php` (session, `url()`, `e()`, flash), BVite assets, `komponen/` layout, `gaya.css`, `skrip.js` | `feat(core)`, `feat(ui): …` | done |
+| 3 | DB connection, CSRF, validators, categories, guards (`konfigurasi/`, `pemeriksaan/`) | `feat(core): …` | |
 | 4 | Register, login, logout, `index.php` redirect | `feat(auth): …` |
 | 5 | Mahasiswa: add, list + search, detail, edit/resubmit, delete | `feat(pengajuan): …` |
 | 6 | Mahasiswa dashboard + profile | `feat(mahasiswa): …` |
