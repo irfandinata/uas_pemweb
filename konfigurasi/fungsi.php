@@ -184,6 +184,18 @@ function input_kata_sandi(string $nama): string
     return is_string($nilai) ? $nilai : '';
 }
 
+/** NIM / identity number: letters and digits only, 5–30 characters. */
+function nim_valid(string $nim): bool
+{
+    return preg_match('/^[A-Za-z0-9]{5,30}$/', $nim) === 1;
+}
+
+/** The e-mail is well-formed and fits the column. */
+function surel_valid(string $surel): bool
+{
+    return $surel !== '' && panjang_maks($surel, 150) && filter_var($surel, FILTER_VALIDATE_EMAIL) !== false;
+}
+
 /** The subcategory belongs to the category (spec §4, rule 10). */
 function pasangan_kategori_valid(string $kategori, string $subkategori): bool
 {
