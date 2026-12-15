@@ -26,13 +26,13 @@ if ($nama === '') {
 
 if ($nim === '') {
     $galat[] = 'NIM wajib diisi.';
-} elseif (preg_match('/^[A-Za-z0-9]{5,30}$/', $nim) !== 1) {
+} elseif (!nim_valid($nim)) {
     $galat[] = 'NIM hanya boleh berisi huruf dan angka, 5–30 karakter.';
 }
 
 if ($surel === '') {
     $galat[] = 'Surel wajib diisi.';
-} elseif (!panjang_maks($surel, 150) || filter_var($surel, FILTER_VALIDATE_EMAIL) === false) {
+} elseif (!surel_valid($surel)) {
     $galat[] = 'Format surel tidak valid.';
 }
 
