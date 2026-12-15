@@ -66,6 +66,12 @@ const PERAN = [
 const NAMA_BULAN = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli',
     'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
+/**
+ * Passwords of the sample accounts in basis_data/rams.sql (public in the repository). Logging in
+ * with one asks the user to change it, and none of them is accepted as a new password.
+ */
+const KATA_SANDI_CONTOH = ['Media#2026', 'Mahasiswa#2026'];
+
 /** Log a user out after this many seconds without a request. */
 const BATAS_DIAM_SESI = 7200;
 
@@ -176,6 +182,9 @@ function galat_kata_sandi_baru(string $kata_sandi, string $konfirmasi): ?string
     }
     if ($kata_sandi !== $konfirmasi) {
         return 'Konfirmasi kata sandi tidak sama.';
+    }
+    if (in_array($kata_sandi, KATA_SANDI_CONTOH, true)) {
+        return 'Kata sandi tersebut adalah kata sandi contoh yang tercantum di data awal. Pilih kata sandi lain.';
     }
     return null;
 }
