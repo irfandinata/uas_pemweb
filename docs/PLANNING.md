@@ -22,7 +22,7 @@ Source spec: `../RAMS_Final_Project (1).pdf`. UI base: BVite template
 |---|---|
 | PHP | 8.3 (Laragon, `C:\laragon\bin\php\php-8.3.30…`) |
 | MySQL | 8.4 (Laragon) |
-| Dev server | `php -S localhost:8000` from the project root (no need to move into `C:\laragon\www`) |
+| Dev server | `php -S localhost:8000 server_lokal.php` from the project root (no need to move into `C:\laragon\www`); the router keeps internal files private like `.htaccess` does under Apache |
 | DB config | `konfigurasi/basis_data.php` (committed) connects with Laragon/XAMPP defaults (127.0.0.1:3306, root, no password); override in `konfigurasi/basis_data.lokal.php` (gitignored, copy from `basis_data.lokal.contoh.php`) |
 
 ## 3. Template usage (BVite)
@@ -36,7 +36,7 @@ are copied into `aset/vendor/bvite/`:
 | `bundles/libscripts.bundle.js` | Bootstrap + jQuery + ApexCharts + PureCounter |
 | `bundles/dataTables.bundle.js`, `css/dataTables.min.css` | Lists (pengajuan, pengguna) |
 | `bundles/sweetalert2.bundle.js`, `css/sweetalert2.min.css` | Delete / reject confirmations |
-| `fonts/fontawesome-webfont.*`, `images/login-img.png` | Icon font referenced by the CSS, auth illustration |
+| `fonts/fontawesome-webfont.*` | Icon font referenced by the CSS (the template's stock-photo login image is replaced by an own panel in `kepala.php`) |
 
 The template's `js/main.js` is **not** used: it throws when the demo settings panel is absent.
 Its useful parts (sidebar toggle, light/dark theme, tooltips, `initApexChart`) live in
@@ -89,7 +89,8 @@ konfigurasi/aplikasi.php (+)   bootstrap: session, base url, url()/aset()/e(), f
 konfigurasi/basis_data.php     db(): shared mysqli connection, exceptions on error
 konfigurasi/basis_data.lokal.contoh.php (+)  template for gitignored local credentials
 konfigurasi/fungsi.php (+)     helpers: csrf, input, validators, reference lists, labels, session
-konfigurasi/pengajuan.php (+)  validasi_pengajuan(), hak_mahasiswa(), ambil_pengajuan_milik(), riwayat/publikasi queries
+konfigurasi/pengajuan.php (+)  validasi_pengajuan(), hak_mahasiswa(), ambil_pengajuan_milik(), ambil_pengajuan(), riwayat/publikasi queries
+konfigurasi/laporan.php (+)    recap filters and aggregates (by kategori, tingkat, month × status), chart data
 pemeriksaan/cek_autentikasi.php  pemeriksaan/cek_media.php
 pemeriksaan/cek_mahasiswa.php (+)   (guards also enforce a 2-hour idle timeout and re-read the account)
 mahasiswa/ dasbor, pengajuan, tambah_pengajuan, ubah_pengajuan, detail_pengajuan, profil (+)
@@ -101,6 +102,7 @@ komponen/  kepala, navigasi, kaki, pesan (+ flash), ikon (+ inline SVG), kartu_s
 aset/css/gaya.css  aset/js/skrip.js  aset/vendor/bvite/ (+)
 basis_data/rams.sql            schema + seed (one media account, sample mahasiswa)
 docs/PLANNING.md  README.md
+.htaccess (+)  server_lokal.php (+)   keep internal folders, dotfiles, docs and the SQL dump private (Apache / php -S)
 ```
 
 ## 5. Business rules → where they are enforced
@@ -171,9 +173,16 @@ Single PHP array in `fungsi.php`, emitted to JS as JSON so form and server canno
 | 8 | Media: publish (media, URL, date ≥ activity date, not in the future; first link -> Terbit + history), add links (no duplicates), `publikasi.php` list with filters | `feat(publikasi): …` | done |
 | 9 | Media: users page (list + search/role filter, add media or mahasiswa account, edit name/identity/e-mail, set password with own-password confirmation, delete accounts without data) | `feat(pengguna): …` | done |
 | 10 | Media dashboard (counts, submissions per month, per level, waiting queue) + `laporan.php` (filters: activity period, kategori, tingkat, status; recap by kategori/subkategori, tingkat, month × status; list; printable) | `feat(laporan): …` | done |
-| 11 | Manual test pass (checklist below), docs update | `test/docs: …` |
+| 11 | Full test pass (checklist below, 85 automated HTTP checks + browser), docs, login illustration, private internal files | `fix(core)`, `style(ui)`, `docs: …` | done |
 
-## 9. Test checklist (manual, in browser)
+## 9. Test checklist
+
+All items passed on 2026-12-16 (85 HTTP checks against a throwaway MySQL + the PHP server, plus a
+browser pass in light and dark mode). Besides the list below the pass covered: CSRF on every
+action, role guards for guests/mahasiswa/media on every page, XSS (`<script>` in a title is escaped
+on all lists, details, dashboards and the report), SQL metacharacters in every search filter,
+ownership of edit/delete, session cookie flags, and that internal files answer 404.
+
 
 - Register without NIM / duplicate email → rejected with Indonesian message.
 - Mahasiswa opens another user's `detail_pengajuan.php?id=…` → denied.
