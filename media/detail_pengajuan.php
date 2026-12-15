@@ -1,7 +1,7 @@
 <?php
 /**
- * Tim Media detail / review page (spec §6.3). For a Terkirim submission it shows the reject
- * form (aksi/tolak_pengajuan.php); publishing is added in phase 8.
+ * Tim Media detail / review page (spec §6.3). Terkirim: reject (aksi/tolak_pengajuan.php) or
+ * publish (aksi/simpan_publikasi.php). Terbit: add another publication link.
  */
 
 declare(strict_types=1);
@@ -56,10 +56,19 @@ require __DIR__ . '/../komponen/navigasi.php';
 							</form>
 						</div>
 						<div class="col-lg-6">
-							<h6 class="fw-bold">Layak</h6>
-							<p class="text-muted mb-0">Pengajuan yang layak tetap berstatus <strong>Terkirim</strong> sampai dipublikasikan dan tautan publikasinya dicatat.</p>
+							<h6 class="fw-bold">Layak — Terbitkan</h6>
+							<p class="small text-muted">Publikasikan prestasi melalui media resmi program studi terlebih dahulu, lalu catat tautannya di sini. Sampai tautan dicatat, status tetap <strong>Terkirim</strong>.</p>
+<?php $terbit = true; require __DIR__ . '/../komponen/form_publikasi.php'; ?>
 						</div>
 					</div>
+				</div>
+			</div>
+<?php elseif ($data['status'] === 'terbit'): ?>
+			<div class="card mb-3">
+				<div class="card-header"><h5 class="card-title mb-0">Tambah Tautan Publikasi</h5></div>
+				<div class="card-body">
+					<p class="small text-muted">Prestasi ini sudah terbit. Tambahkan tautan bila dipublikasikan juga di media lain.</p>
+<?php $terbit = false; require __DIR__ . '/../komponen/form_publikasi.php'; ?>
 				</div>
 			</div>
 <?php elseif ($data['status'] === 'tolak'): ?>
