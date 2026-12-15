@@ -4,7 +4,7 @@
     {
       "name": "rams",
       "runtimeExecutable": "php",
-      "runtimeArgs": ["-S", "localhost:8000"],
+      "runtimeArgs": ["-S", "localhost:8000", "server_lokal.php"],
       "port": 8000
     }
   ]

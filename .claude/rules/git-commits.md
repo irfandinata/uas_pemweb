@@ -23,7 +23,7 @@ Separated Conventional Commits: one commit = one module / one backlog item.
 |---|---|
 | `repo` | `.gitignore`, `.claude/`, `CLAUDE.md`, `README.md` |
 | `db` | `basis_data/rams.sql` |
-| `core` | `konfigurasi/`, `pemeriksaan/` |
+| `core` | `konfigurasi/`, `pemeriksaan/`, `.htaccess`, `server_lokal.php` |
 | `ui` | `komponen/`, `aset/` |
 | `auth` | `masuk.php`, `daftar.php`, `autentikasi.php`, `proses_daftar.php`, `keluar.php`, `index.php` |
 | `pengajuan` | `konfigurasi/pengajuan.php`, `komponen/form_pengajuan.php`, `komponen/rincian_pengajuan.php`, `mahasiswa/*pengajuan*`, `aksi/simpan_pengajuan.php`, `aksi/ubah_pengajuan.php`, `aksi/hapus_pengajuan.php` |

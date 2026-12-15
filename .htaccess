@@ -1,0 +1,8 @@
+# Apache (Laragon / XAMPP): only pages, actions and assets are public. Internal folders,
+# dotfiles (.git, .claude), docs and the SQL dump answer 404. server_lokal.php does the same
+# for the PHP built-in server. Works when the app sits in a subfolder (/project_rams/...).
+
+RedirectMatch 404 (^|/)\.
+RedirectMatch 404 (^|/)(komponen|konfigurasi|pemeriksaan|basis_data|docs)(/|$)
+RedirectMatch 404 \.(md|sql|json|toml|log)$
+RedirectMatch 404 (^|/)server_lokal\.php$

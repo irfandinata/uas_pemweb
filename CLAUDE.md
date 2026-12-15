@@ -25,7 +25,7 @@ Final project (Pemrograman Web). Spec: `../RAMS_Final_Project (1).pdf`. Plan and
 ## Run locally
 
 ```
-php -S localhost:8000
+php -S localhost:8000 server_lokal.php
 ```
 
 Laragon provides PHP 8.3 and MySQL 8.4. Import `basis_data/rams.sql`. Credentials default to
