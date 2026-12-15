@@ -96,4 +96,35 @@
 	.page-body {
 		padding: 0 !important;
 	}
+	.cetak-utuh {
+		break-inside: avoid;
+	}
+	.table-responsive {
+		overflow: visible !important;
+	}
+	.card {
+		box-shadow: none !important;
+	}
+}
+
+/* Category group rows in the report: a tint that follows the light / dark theme. */
+.baris-kelompok > * {
+	--bs-table-bg-type: var(--bs-secondary-bg);
+}
+
+/* Numbers in report tables line up by digit. */
+.angka-tabel {
+	font-variant-numeric: tabular-nums;
+}
+
+/* ---- Bar charts (skrip.js renders .grafik-batang). Steps of the theme cyan validated for
+   >= 3:1 against each surface (the theme's #00B8D6 is only 2.4:1 on white). ---- */
+:root {
+	--grafik-batang: #0089a3;
+}
+[data-bs-theme="dark"] {
+	--grafik-batang: #00a9c4;
+}
+.grafik-batang {
+	min-height: 260px;
 }

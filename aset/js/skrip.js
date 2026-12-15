@@ -14,6 +14,7 @@
 			var tema = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
 			document.documentElement.setAttribute('data-bs-theme', tema);
 			localStorage.setItem(KUNCI_TEMA, tema);
+			document.dispatchEvent(new CustomEvent('rams:tema', { detail: tema }));
 		});
 	});
 
@@ -116,6 +117,72 @@
 			}
 		});
 	};
+
+	// ---- Single-series bar charts: <div class="grafik-batang" data-grafik='{"seri","label","nilai"}'
+	//      data-horizontal="1">. Colours come from CSS variables, so a theme switch re-renders. ----
+	function warnaCss(nama, cadangan) {
+		var nilai = getComputedStyle(document.documentElement).getPropertyValue(nama).trim();
+		return nilai || cadangan;
+	}
+
+	function opsiGrafikBatang(el, data) {
+		var horizontal = el.dataset.horizontal === '1';
+		var gelap = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+		var tinta = warnaCss('--bs-secondary-color', '#6c757d');
+		var maks = Math.max.apply(null, data.nilai.concat([1]));
+		var sumbuNilai = {
+			min: 0,
+			tickAmount: Math.min(maks, 5),
+			labels: { formatter: function (v) { return Math.round(v); }, style: { colors: tinta } }
+		};
+		var sumbuLabel = { labels: { style: { colors: tinta } } };
+		return {
+			chart: {
+				type: 'bar',
+				height: Math.max(260, horizontal ? data.label.length * 44 + 60 : 260),
+				toolbar: { show: false },
+				fontFamily: 'inherit',
+				background: 'transparent',
+				animations: { enabled: false }
+			},
+			theme: { mode: gelap ? 'dark' : 'light' },
+			series: [{ name: data.seri, data: data.nilai }],
+			colors: [warnaCss('--grafik-batang', '#0089a3')],
+			plotOptions: {
+				bar: {
+					horizontal: horizontal,
+					borderRadius: 4,
+					borderRadiusApplication: 'end',
+					columnWidth: '55%',
+					barHeight: '60%'
+				}
+			},
+			dataLabels: { enabled: false },
+			grid: {
+				borderColor: warnaCss('--bs-border-color', '#dee2e6'),
+				strokeDashArray: 0,
+				xaxis: { lines: { show: horizontal } },
+				yaxis: { lines: { show: !horizontal } }
+			},
+			xaxis: Object.assign({ categories: data.label, axisBorder: { color: warnaCss('--bs-border-color', '#dee2e6') }, axisTicks: { show: false } },
+				horizontal ? sumbuNilai : sumbuLabel),
+			yaxis: horizontal ? sumbuLabel : sumbuNilai,
+			tooltip: { theme: gelap ? 'dark' : 'light', y: { formatter: function (v) { return v + ' pengajuan'; } } },
+			states: { hover: { filter: { type: 'darken', value: 0.85 } } }
+		};
+	}
+
+	document.querySelectorAll('.grafik-batang[data-grafik]').forEach(function (el) {
+		if (!window.ApexCharts) {
+			return;
+		}
+		var data = JSON.parse(el.dataset.grafik);
+		var grafik = new ApexCharts(el, opsiGrafikBatang(el, data));
+		grafik.render();
+		document.addEventListener('rams:tema', function () {
+			grafik.updateOptions(opsiGrafikBatang(el, data), true, false);
+		});
+	});
 
 	// ---- Chart helper used by the dashboard and report pages ----
 	window.initApexChart = function (element, options) {
