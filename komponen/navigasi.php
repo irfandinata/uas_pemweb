@@ -87,7 +87,10 @@ foreach (array_slice(preg_split('/\s+/', trim($pengguna_aktif['nama'])) ?: [], 0
 								<li><a class="dropdown-item rounded-pill" href="<?= e(url('mahasiswa/profil.php')) ?>">Profil Saya</a></li>
 							</ul>
 <?php endif; ?>
-							<a class="btn py-2 btn-primary w-100 mt-3 rounded-pill" href="<?= e(url('keluar.php')) ?>" role="button">Keluar</a>
+							<form method="post" action="<?= e(url('keluar.php')) ?>" class="mt-3">
+								<?= csrf_field() ?>
+								<button type="submit" class="btn py-2 btn-primary w-100 rounded-pill">Keluar</button>
+							</form>
 						</div>
 					</li>
 				</ul>
@@ -119,10 +122,13 @@ foreach (array_slice(preg_split('/\s+/', trim($pengguna_aktif['nama'])) ?: [], 0
 						</ul>
 						<ul class="list-unstyled mb-4 menu-list">
 							<li>
-								<a href="<?= e(url('keluar.php')) ?>">
-									<?= ikon('keluar') ?>
-									<span class="mx-2">Keluar</span>
-								</a>
+								<form method="post" action="<?= e(url('keluar.php')) ?>">
+									<?= csrf_field() ?>
+									<button type="submit" class="menu-tombol">
+										<?= ikon('keluar') ?>
+										<span class="mx-2">Keluar</span>
+									</button>
+								</form>
 							</li>
 						</ul>
 					</div>

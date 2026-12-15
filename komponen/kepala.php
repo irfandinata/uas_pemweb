@@ -66,5 +66,6 @@ $kelas_body = 'layout-border svgstroke-a layout-default rightbar-hide' . ($tata_
 
 		<!-- start: page body area -->
 		<div class="px-xl-5 px-4 auth-body">
+		<div class="isi-auth">
 <?php require __DIR__ . '/pesan.php'; ?>
 <?php endif; ?>

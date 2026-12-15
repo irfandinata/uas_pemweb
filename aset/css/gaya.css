@@ -12,11 +12,34 @@
 	letter-spacing: 0.02em;
 }
 
+/* ---- Auth pages: .auth-body is a flex row; keep alerts above the form in one column ---- */
+.isi-auth {
+	width: 100%;
+	max-width: 460px;
+}
+
 /* ---- Active sidebar item (the template only styles :hover / :active) ---- */
 .menu-list > li > a.active {
 	background: rgba(var(--accent-rgb), 0.2);
 	color: var(--accent-color);
 	font-weight: 600;
+}
+
+/* Logout is a POST form; make its button look like a sidebar link. */
+.menu-list .menu-tombol {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	padding: 8px;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--bs-body-color);
+	text-align: start;
+}
+.menu-list .menu-tombol:hover {
+	background: rgba(var(--accent-rgb), 0.2);
+	color: var(--accent-color);
 }
 
 /* ---- Light / dark toggle: show the icon of the theme you can switch to ---- */

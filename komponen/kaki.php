@@ -17,6 +17,9 @@ const JS_VENDOR = [
     'sweetalert2' => 'vendor/bvite/bundles/sweetalert2.bundle.js',
 ];
 ?>
+<?php if (($tata_letak ?? 'aplikasi') === 'auth'): ?>
+		</div><!-- .isi-auth -->
+<?php endif; ?>
 		</div>
 
 		<!-- start: page footer -->
