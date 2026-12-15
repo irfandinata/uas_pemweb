@@ -147,7 +147,7 @@ Single PHP array in `fungsi.php`, emitted to JS as JSON so form and server canno
 - Output escaped with `htmlspecialchars` helper `e()`.
 - CSRF token on every POST form; actions accept POST only.
 - Session cookie `httponly`, `samesite=Lax`.
-- Time zone: `ZONA_WAKTU` in `konfigurasi/aplikasi.php` (default Asia/Jakarta); the MySQL session gets the same offset so `NOW()` and PHP times agree.
+- Time zone: `ZONA_WAKTU` in `konfigurasi/aplikasi.php` (Asia/Makassar, WITA); the MySQL session gets the same offset so `NOW()` and PHP times agree.
 - Locks use plain `SELECT … FOR UPDATE` (no `FOR UPDATE OF`) so the app also runs on MariaDB/XAMPP.
 - Spec has no "aktif" column, so users are not deleted when they own data (FK); the user page
   lists users and adds media accounts.

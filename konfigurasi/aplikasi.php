@@ -11,7 +11,7 @@ const NAMA_LENGKAP_APLIKASI = 'Recognition and Achievement Management System';
 const DIR_AKAR = __DIR__ . '/..';
 
 /** Time zone of the campus; also applied to the MySQL session in konfigurasi/basis_data.php. */
-const ZONA_WAKTU = 'Asia/Jakarta';
+const ZONA_WAKTU = 'Asia/Makassar';
 
 date_default_timezone_set(ZONA_WAKTU);
 
