@@ -57,7 +57,7 @@ if ($nama === '') {
 }
 
 $surel_berubah = $surel !== mb_strtolower($akun['surel']);
-if ($surel === '' || !panjang_maks($surel, 150) || filter_var($surel, FILTER_VALIDATE_EMAIL) === false) {
+if (!surel_valid($surel)) {
     $galat[] = 'Format surel tidak valid.';
 } elseif ($surel_berubah) {
     if (!password_verify($sandi_sekarang, $akun['kata_sandi'])) {
