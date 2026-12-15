@@ -106,6 +106,21 @@ function ambil_pengajuan_milik(int $id_pengajuan, int $id_pengguna, bool $kunci 
     return $baris;
 }
 
+/**
+ * Any submission with the submitting student's name, NIM and e-mail (Tim Media view), or null.
+ * With $kunci the submission row is locked; call it inside a transaction.
+ */
+function ambil_pengajuan(int $id_pengajuan, bool $kunci = false): ?array
+{
+    $sql = 'SELECT p.*, u.nama_lengkap AS nama_pengusul, u.nomor_identitas AS nim_pengusul, u.surel AS surel_pengusul
+            FROM pengajuan p JOIN pengguna u ON u.id_pengguna = p.id_pengguna
+            WHERE p.id_pengajuan = ?' . ($kunci ? ' FOR UPDATE' : '');
+    $stmt = db()->prepare($sql);
+    $stmt->bind_param('i', $id_pengajuan);
+    $stmt->execute();
+    return $stmt->get_result()->fetch_assoc();
+}
+
 /** Decision history of a submission, newest first, with the reviewer's name. */
 function ambil_riwayat(int $id_pengajuan): array
 {
