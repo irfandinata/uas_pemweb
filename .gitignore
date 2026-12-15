@@ -1,0 +1,17 @@
+# Local database credentials (copy from basis_data.contoh.php)
+/konfigurasi/basis_data.php
+
+# Local Claude / tooling files
+/CLAUDE.local.md
+/.claude/settings.local.json
+/.rtk/
+
+# Editors and OS
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+
+# Database dumps (only the schema + seed file basis_data/rams.sql is tracked)
+*.sql
+!/basis_data/rams.sql
