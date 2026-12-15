@@ -63,6 +63,9 @@ const PERAN = [
     'media'     => 'Tim Media',
 ];
 
+const NAMA_BULAN = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli',
+    'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
 /** Log a user out after this many seconds without a request. */
 const BATAS_DIAM_SESI = 7200;
 
@@ -219,14 +222,23 @@ function format_tanggal(?string $nilai, bool $dengan_jam = false): string
     if ($nilai === null || $nilai === '') {
         return '-';
     }
-    $bulan = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli',
-        'Agustus', 'September', 'Oktober', 'November', 'Desember'];
     $waktu = strtotime($nilai);
     if ($waktu === false) {
         return '-';
     }
-    $hasil = date('j', $waktu) . ' ' . $bulan[(int) date('n', $waktu)] . ' ' . date('Y', $waktu);
+    $hasil = date('j', $waktu) . ' ' . NAMA_BULAN[(int) date('n', $waktu)] . ' ' . date('Y', $waktu);
     return $dengan_jam ? $hasil . ', ' . date('H:i', $waktu) : $hasil;
+}
+
+/** Month label from "YYYY-MM": "Oktober 2026", or "Okt 2026" when $singkat. */
+function format_bulan(string $tahun_bulan, bool $singkat = false): string
+{
+    [$tahun, $bulan] = array_map('intval', explode('-', $tahun_bulan) + [1 => 0]);
+    if (!isset(NAMA_BULAN[$bulan])) {
+        return $tahun_bulan;
+    }
+    $nama = NAMA_BULAN[$bulan];
+    return ($singkat ? mb_substr($nama, 0, 3) : $nama) . ' ' . $tahun;
 }
 
 // ---------------------------------------------------------------------------
