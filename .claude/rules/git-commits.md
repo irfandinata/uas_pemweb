@@ -31,7 +31,7 @@ Separated Conventional Commits: one commit = one module / one backlog item.
 | `verifikasi` | `media/pengajuan.php`, `media/detail_pengajuan.php`, `aksi/tolak_pengajuan.php` |
 | `publikasi` | `komponen/form_publikasi.php`, `media/publikasi.php`, `aksi/simpan_publikasi.php` |
 | `pengguna` | `media/pengguna.php`, `aksi/simpan_pengguna.php` |
-| `laporan` | `media/dasbor.php`, `media/laporan.php` |
+| `laporan` | `konfigurasi/laporan.php`, `media/dasbor.php`, `media/laporan.php` |
 | `planning` | `docs/PLANNING.md` |
 
 ## Splitting

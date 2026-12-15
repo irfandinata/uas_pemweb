@@ -148,6 +148,9 @@ Single PHP array in `fungsi.php`, emitted to JS as JSON so form and server canno
 - CSRF token on every POST form; actions accept POST only.
 - Session cookie `httponly`, `samesite=Lax`.
 - Time zone: `ZONA_WAKTU` in `konfigurasi/aplikasi.php` (Asia/Makassar, WITA); the MySQL session gets the same offset so `NOW()` and PHP times agree.
+- Charts: `.grafik-batang[data-grafik]` (skrip.js, ApexCharts), one series in `--grafik-batang` —
+  theme-cyan steps validated for >= 3:1 on each surface (#00B8D6 itself is 2.4:1 on white);
+  they re-render on a theme switch (`rams:tema` event). Reports always show the numbers as tables.
 - Locks use plain `SELECT … FOR UPDATE` (no `FOR UPDATE OF`) so the app also runs on MariaDB/XAMPP.
 - Spec has no "aktif" column, so an account that owns data (pengajuan, riwayat, publikasi) cannot
   be deleted (FK, checked in a transaction); nobody can delete their own account. The role is
@@ -167,7 +170,7 @@ Single PHP array in `fungsi.php`, emitted to JS as JSON so form and server canno
 | 7 | Media: list + filters (kategori, tingkat, tanggal kegiatan range, status, search), detail, reject | `feat(verifikasi): …` | done |
 | 8 | Media: publish (media, URL, date ≥ activity date, not in the future; first link -> Terbit + history), add links (no duplicates), `publikasi.php` list with filters | `feat(publikasi): …` | done |
 | 9 | Media: users page (list + search/role filter, add media or mahasiswa account, edit name/identity/e-mail, set password with own-password confirmation, delete accounts without data) | `feat(pengguna): …` | done |
-| 10 | Media dashboard + `laporan.php` (by kategori, tingkat, periode; printable) | `feat(laporan): …` | dashboard counts done; charts + report open |
+| 10 | Media dashboard (counts, submissions per month, per level, waiting queue) + `laporan.php` (filters: activity period, kategori, tingkat, status; recap by kategori/subkategori, tingkat, month × status; list; printable) | `feat(laporan): …` | done |
 | 11 | Manual test pass (checklist below), docs update | `test/docs: …` |
 
 ## 9. Test checklist (manual, in browser)
