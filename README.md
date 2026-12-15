@@ -52,6 +52,40 @@ output is escaped; every form carries a CSRF token; status changes run in transa
 rows; sessions use HttpOnly + SameSite cookies, are renewed on login and expire after 2 hours
 idle; role, ownership and every business rule are checked on the server.
 
+Also built in:
+
+- **Login throttling**: 5 failed logins for one e-mail from one address, or 20 from one address,
+  lock further attempts for 15 minutes (`konfigurasi/batas_percobaan.php`, counters in the system
+  temp folder, no extra table).
+- **Sample passwords**: logging in with a password from the seed data shows a warning and opens
+  the password form; those passwords are refused as new passwords.
+- **Response headers**: Content-Security-Policy (scripts only from the app, inline blocks need the
+  per-request nonce), `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`;
+  HSTS and the `Secure` cookie flag when the request is HTTPS.
+- **Errors**: shown only to requests from the same machine (development); everywhere else they go
+  to the PHP error log and the visitor sees a generic message.
+- **Private files**: `.htaccess` / `server_lokal.php` answer 404 for internal folders, docs,
+  dotfiles and the SQL dump.
+- **CSV export** of the recap neutralises cells that start with `= + - @` (formula injection).
+
+## Before going live
+
+1. **Change the sample passwords** (or start from a database without the sample students): log in
+   as `media@rams.test`, the app sends you to the password form. Create real Tim Media accounts
+   from the Pengguna page.
+2. **Use a dedicated MySQL user** instead of `root`, with rights on the `rams` database only:
+
+   ```sql
+   CREATE USER 'rams'@'localhost' IDENTIFIED BY '<a long random password>';
+   GRANT SELECT, INSERT, UPDATE, DELETE ON rams.* TO 'rams'@'localhost';
+   ```
+
+   Put `'pengguna' => 'rams'` and its password in `konfigurasi/basis_data.lokal.php`.
+3. **Serve over HTTPS** (a certificate from the host or Let's Encrypt). The app then marks the
+   session cookie `Secure` and sends HSTS by itself. Redirect plain HTTP to HTTPS in the web server.
+4. Ideally make only the public files reachable (pages, `aksi/`, `aset/`); `.htaccess` covers the
+   rest when the host runs Apache with `AllowOverride All`.
+
 ## Test accounts (seed data)
 
 See the header comment of `basis_data/rams.sql`. These accounts are for local testing only.

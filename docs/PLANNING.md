@@ -91,10 +91,11 @@ konfigurasi/basis_data.lokal.contoh.php (+)  template for gitignored local crede
 konfigurasi/fungsi.php (+)     helpers: csrf, input, validators, reference lists, labels, session
 konfigurasi/pengajuan.php (+)  validasi_pengajuan(), hak_mahasiswa(), ambil_pengajuan_milik(), ambil_pengajuan(), riwayat/publikasi queries
 konfigurasi/laporan.php (+)    recap filters and aggregates (by kategori, tingkat, month × status), chart data
+konfigurasi/batas_percobaan.php (+)  login throttling
 pemeriksaan/cek_autentikasi.php  pemeriksaan/cek_media.php
 pemeriksaan/cek_mahasiswa.php (+)   (guards also enforce a 2-hour idle timeout and re-read the account)
 mahasiswa/ dasbor, pengajuan, tambah_pengajuan, ubah_pengajuan, detail_pengajuan, profil (+)
-media/     dasbor, pengajuan, detail_pengajuan, publikasi, pengguna, laporan
+media/     dasbor, pengajuan, detail_pengajuan, publikasi, pengguna, laporan, ekspor_laporan (+ CSV)
 aksi/      simpan_pengajuan, ubah_pengajuan, hapus_pengajuan, tolak_pengajuan, simpan_publikasi,
            ubah_profil (+), simpan_pengguna (+)
 komponen/  kepala, navigasi, kaki, pesan (+ flash), ikon (+ inline SVG), kartu_statistik (+), form_publikasi (+),
@@ -150,6 +151,17 @@ Single PHP array in `fungsi.php`, emitted to JS as JSON so form and server canno
 - CSRF token on every POST form; actions accept POST only.
 - Session cookie `httponly`, `samesite=Lax`.
 - Time zone: `ZONA_WAKTU` in `konfigurasi/aplikasi.php` (Asia/Makassar, WITA); the MySQL session gets the same offset so `NOW()` and PHP times agree.
+- Response headers (`konfigurasi/aplikasi.php`): CSP with a per-request nonce for the two inline
+  scripts (`csp_nonce()`; no inline event handlers — print buttons use `data-cetak`), frame,
+  nosniff, referrer and permissions headers; HSTS + `Secure` cookie on HTTPS. Google Fonts is the
+  only third-party origin (template fonts); the template's unused CDN icon imports were removed
+  from `aset/vendor/bvite/css/style.min.css`.
+- Errors are displayed only in development (`mode_pengembangan()`: php -S, or a direct request
+  from 127.0.0.1/::1); otherwise logged, with a generic 500 page.
+- Login throttling (`konfigurasi/batas_percobaan.php`): 5 failures per e-mail + IP or 20 per IP in
+  15 minutes; hashed counter files in the system temp folder (no fifth table).
+- Seed passwords (`KATA_SANDI_CONTOH`) trigger a change-password warning on login and are refused
+  as new passwords.
 - Charts: `.grafik-batang[data-grafik]` (skrip.js, ApexCharts), one series in `--grafik-batang` —
   theme-cyan steps validated for >= 3:1 on each surface (#00B8D6 itself is 2.4:1 on white);
   they re-render on a theme switch (`rams:tema` event). Reports always show the numbers as tables.
@@ -173,6 +185,7 @@ Single PHP array in `fungsi.php`, emitted to JS as JSON so form and server canno
 | 8 | Media: publish (media, URL, date ≥ activity date, not in the future; first link -> Terbit + history), add links (no duplicates), `publikasi.php` list with filters | `feat(publikasi): …` | done |
 | 9 | Media: users page (list + search/role filter, add media or mahasiswa account, edit name/identity/e-mail, set password with own-password confirmation, delete accounts without data) | `feat(pengguna): …` | done |
 | 10 | Media dashboard (counts, submissions per month, per level, waiting queue) + `laporan.php` (filters: activity period, kategori, tingkat, status; recap by kategori/subkategori, tingkat, month × status; list; printable) | `feat(laporan): …` | done |
+| 12 | Hardening: security headers + CSP, production error handling, login throttling, seed-password warning, CSV export, go-live guide (README) | `feat(core)`, `feat(auth)`, `feat(laporan)` | done (102 HTTP checks) |
 | 11 | Full test pass (checklist below, 85 automated HTTP checks + browser), docs, login illustration, private internal files | `fix(core)`, `style(ui)`, `docs: …` | done |
 
 ## 9. Test checklist
