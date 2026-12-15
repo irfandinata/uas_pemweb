@@ -29,6 +29,13 @@
 		});
 	});
 
+	// ---- Print buttons: <button data-cetak> (no inline handlers, see the CSP) ----
+	document.querySelectorAll('[data-cetak]').forEach(function (tombol) {
+		tombol.addEventListener('click', function () {
+			window.print();
+		});
+	});
+
 	// ---- Bootstrap tooltips ----
 	if (window.bootstrap) {
 		document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {

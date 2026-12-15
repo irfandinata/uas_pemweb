@@ -35,7 +35,7 @@ $kelas_body = 'layout-border svgstroke-a layout-default rightbar-hide' . ($tata_
 	<link rel="icon" type="image/svg+xml" href="<?= e(aset('gambar/logo.svg')) ?>">
 
 	<!-- Apply the saved light/dark theme before first paint -->
-	<script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('rams-tema') === 'dark' ? 'dark' : 'light');</script>
+	<script nonce="<?= e(csp_nonce()) ?>">document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('rams-tema') === 'dark' ? 'dark' : 'light');</script>
 
 	<link rel="stylesheet" href="<?= e(aset('vendor/bvite/css/style.min.css')) ?>">
 <?php foreach ($css_tambahan as $nama): ?>

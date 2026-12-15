@@ -38,7 +38,7 @@ const JS_VENDOR = [
 <?php endforeach; ?>
 	<script src="<?= e(aset('js/skrip.js')) ?>"></script>
 <?php if ($skrip_halaman !== ''): ?>
-	<script>
+	<script nonce="<?= e(csp_nonce()) ?>">
 <?= $skrip_halaman ?>
 
 	</script>
