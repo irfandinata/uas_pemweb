@@ -107,7 +107,10 @@ $kepala_status = '<th class="text-end">Terkirim</th><th class="text-end">Tolak</
 $judul_halaman = 'Rekapitulasi';
 $menu_aktif    = 'laporan';
 $remah         = [['Rekapitulasi', null]];
-$aksi_header   = '<button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Cetak</button>';
+$kueri_ekspor  = http_build_query(array_filter($filter, static fn ($v) => $v !== ''));
+$aksi_header   = '<a class="btn btn-outline-secondary btn-sm" href="'
+    . e(url('media/ekspor_laporan.php' . ($kueri_ekspor !== '' ? '?' . $kueri_ekspor : ''))) . '">Unduh CSV</a>'
+    . '<button type="button" class="btn btn-primary btn-sm" data-cetak>Cetak</button>';
 require __DIR__ . '/../komponen/kepala.php';
 require __DIR__ . '/../komponen/navigasi.php';
 ?>
