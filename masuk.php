@@ -1,0 +1,44 @@
+<?php
+/** Login form (both roles). Submits to autentikasi.php. */
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/konfigurasi/fungsi.php';
+
+if (($pengguna = pengguna_masuk()) !== null) {
+    alihkan(beranda_peran($pengguna['peran']));
+}
+
+$lama = ambil_input_lama();
+
+$judul_halaman = 'Masuk';
+$tata_letak    = 'auth';
+require __DIR__ . '/komponen/kepala.php';
+?>
+			<form method="post" action="<?= e(url('autentikasi.php')) ?>" novalidate>
+				<?= csrf_field() ?>
+				<ul class="row g-3 list-unstyled li_animate">
+					<li class="col-12">
+						<h1 class="h2 title-font">Masuk ke <?= e(NAMA_APLIKASI) ?></h1>
+						<p class="text-muted">Sistem Pengelolaan Rekognisi dan Prestasi Mahasiswa</p>
+					</li>
+					<li class="col-12">
+						<label class="form-label" for="surel">Surel</label>
+						<input type="email" class="form-control form-control-lg" id="surel" name="surel"
+							value="<?= e($lama['surel'] ?? '') ?>" maxlength="150" autocomplete="username" required autofocus>
+					</li>
+					<li class="col-12">
+						<label class="form-label" for="kata_sandi">Kata sandi</label>
+						<input type="password" class="form-control form-control-lg" id="kata_sandi" name="kata_sandi"
+							autocomplete="current-password" required>
+					</li>
+					<li class="col-12 my-lg-4">
+						<button type="submit" class="btn btn-lg w-100 btn-primary text-uppercase">Masuk</button>
+					</li>
+					<li class="col-12">
+						<span class="text-muted d-flex d-sm-inline-flex">Belum punya akun mahasiswa?
+							<a class="ms-2" href="<?= e(url('daftar.php')) ?>">Daftar di sini</a></span>
+					</li>
+				</ul>
+			</form>
+<?php require __DIR__ . '/komponen/kaki.php'; ?>
