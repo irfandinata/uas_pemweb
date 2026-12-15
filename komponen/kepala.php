@@ -60,8 +60,18 @@ $kelas_body = 'layout-border svgstroke-a layout-default rightbar-hide' . ($tata_
 		</div>
 
 		<!-- start: illustration -->
-		<aside class="px-xl-5 px-4 auth-aside" data-bs-theme="none">
-			<img class="login-img" src="<?= e(aset('vendor/bvite/images/login-img.png')) ?>" alt="">
+		<aside class="px-xl-5 px-4 auth-aside">
+			<div class="ilustrasi-auth">
+				<span class="ilustrasi-lencana"><?= ikon('prestasi', 44) ?></span>
+				<h2 class="fw-bold mt-4 mb-2">Setiap prestasi layak dikenali.</h2>
+				<p class="text-muted mb-4">Kirim prestasi akademik dan nonakademik Anda. Tim Media memeriksa dan
+					memublikasikannya melalui media resmi Program Studi Sistem Informasi.</p>
+				<ol class="langkah-auth list-unstyled mb-0">
+					<li><span><?= ikon('kirim', 20) ?></span><div><strong>Kirim</strong><small>Isi data prestasi dan tautan bukti.</small></div></li>
+					<li><span><?= ikon('daftar', 20) ?></span><div><strong>Diperiksa</strong><small>Tim Media memeriksa kelengkapan data.</small></div></li>
+					<li><span><?= ikon('terbit', 20) ?></span><div><strong>Terbit</strong><small>Prestasi dipublikasikan beserta tautannya.</small></div></li>
+				</ol>
+			</div>
 		</aside>
 
 		<!-- start: page body area -->
