@@ -149,8 +149,9 @@ Single PHP array in `fungsi.php`, emitted to JS as JSON so form and server canno
 - Session cookie `httponly`, `samesite=Lax`.
 - Time zone: `ZONA_WAKTU` in `konfigurasi/aplikasi.php` (Asia/Makassar, WITA); the MySQL session gets the same offset so `NOW()` and PHP times agree.
 - Locks use plain `SELECT … FOR UPDATE` (no `FOR UPDATE OF`) so the app also runs on MariaDB/XAMPP.
-- Spec has no "aktif" column, so users are not deleted when they own data (FK); the user page
-  lists users and adds media accounts.
+- Spec has no "aktif" column, so an account that owns data (pengajuan, riwayat, publikasi) cannot
+  be deleted (FK, checked in a transaction); nobody can delete their own account. The role is
+  fixed after creation. A deleted account is logged out on its next request.
 
 ## 8. Work phases (one commit per item)
 
@@ -165,7 +166,7 @@ Single PHP array in `fungsi.php`, emitted to JS as JSON so form and server canno
 | 6 | Mahasiswa dashboard (counts, rejected alert, latest 5) + profile (name, e-mail with password check, password) | `feat(mahasiswa): …` | done |
 | 7 | Media: list + filters (kategori, tingkat, tanggal kegiatan range, status, search), detail, reject | `feat(verifikasi): …` | done |
 | 8 | Media: publish (media, URL, date ≥ activity date, not in the future; first link -> Terbit + history), add links (no duplicates), `publikasi.php` list with filters | `feat(publikasi): …` | done |
-| 9 | Media: users page (list, add media account) | `feat(pengguna): …` |
+| 9 | Media: users page (list + search/role filter, add media or mahasiswa account, edit name/identity/e-mail, set password with own-password confirmation, delete accounts without data) | `feat(pengguna): …` | done |
 | 10 | Media dashboard + `laporan.php` (by kategori, tingkat, periode; printable) | `feat(laporan): …` | dashboard counts done; charts + report open |
 | 11 | Manual test pass (checklist below), docs update | `test/docs: …` |
 
