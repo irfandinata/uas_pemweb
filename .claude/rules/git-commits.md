@@ -26,7 +26,7 @@ Separated Conventional Commits: one commit = one module / one backlog item.
 | `core` | `konfigurasi/`, `pemeriksaan/` |
 | `ui` | `komponen/`, `aset/` |
 | `auth` | `masuk.php`, `daftar.php`, `autentikasi.php`, `proses_daftar.php`, `keluar.php`, `index.php` |
-| `pengajuan` | `mahasiswa/*pengajuan*`, `aksi/simpan_pengajuan.php`, `aksi/ubah_pengajuan.php`, `aksi/hapus_pengajuan.php` |
+| `pengajuan` | `konfigurasi/pengajuan.php`, `komponen/form_pengajuan.php`, `komponen/rincian_pengajuan.php`, `mahasiswa/*pengajuan*`, `aksi/simpan_pengajuan.php`, `aksi/ubah_pengajuan.php`, `aksi/hapus_pengajuan.php` |
 | `mahasiswa` | `mahasiswa/dasbor.php`, `mahasiswa/profil.php`, `aksi/ubah_profil.php` |
 | `verifikasi` | `media/pengajuan.php`, `media/detail_pengajuan.php`, `aksi/tolak_pengajuan.php` |
 | `publikasi` | `media/publikasi.php`, `aksi/simpan_publikasi.php` |

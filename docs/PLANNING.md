@@ -88,14 +88,16 @@ proses_daftar.php              registration handler
 konfigurasi/aplikasi.php (+)   bootstrap: session, base url, url()/aset()/e(), flash
 konfigurasi/basis_data.php     db(): shared mysqli connection, exceptions on error
 konfigurasi/basis_data.lokal.contoh.php (+)  template for gitignored local credentials
-konfigurasi/fungsi.php (+)     helpers: e(), csrf, flash, redirect, category list, validators
+konfigurasi/fungsi.php (+)     helpers: csrf, input, validators, reference lists, labels, session
+konfigurasi/pengajuan.php (+)  validasi_pengajuan(), hak_mahasiswa(), ambil_pengajuan_milik(), riwayat/publikasi queries
 pemeriksaan/cek_autentikasi.php  pemeriksaan/cek_media.php
 pemeriksaan/cek_mahasiswa.php (+)   (guards also enforce a 2-hour idle timeout and re-read the account)
 mahasiswa/ dasbor, pengajuan, tambah_pengajuan, ubah_pengajuan, detail_pengajuan, profil (+)
 media/     dasbor, pengajuan, detail_pengajuan, publikasi, pengguna, laporan
 aksi/      simpan_pengajuan, ubah_pengajuan, hapus_pengajuan, tolak_pengajuan, simpan_publikasi,
            ubah_profil (+), simpan_pengguna (+)
-komponen/  kepala, navigasi, kaki, pesan (+ flash), ikon (+ inline SVG), kartu_statistik (+)
+komponen/  kepala, navigasi, kaki, pesan (+ flash), ikon (+ inline SVG), kartu_statistik (+),
+           form_pengajuan (+ shared add/edit form), rincian_pengajuan (+ shared detail view)
 aset/css/gaya.css  aset/js/skrip.js  aset/vendor/bvite/ (+)
 basis_data/rams.sql            schema + seed (one media account, sample mahasiswa)
 docs/PLANNING.md  README.md
@@ -157,7 +159,7 @@ Single PHP array in `fungsi.php`, emitted to JS as JSON so form and server canno
 | 2 | `konfigurasi/aplikasi.php` (session, `url()`, `e()`, flash), BVite assets, `komponen/` layout, `gaya.css`, `skrip.js` | `feat(core)`, `feat(ui): …` | done |
 | 3 | DB connection, CSRF, validators, categories, guards (`konfigurasi/`, `pemeriksaan/`) | `feat(core): …` | done |
 | 4 | Register, login, logout (POST + CSRF), `index.php` redirect | `feat(auth): …` | done |
-| 5 | Mahasiswa: add, list + search, detail, edit/resubmit, delete | `feat(pengajuan): …` |
+| 5 | Mahasiswa: add, list + search, detail, edit/resubmit, delete | `feat(pengajuan): …` | done |
 | 6 | Mahasiswa dashboard + profile | `feat(mahasiswa): …` | dashboard counts done; latest list + profile open |
 | 7 | Media: list + filters (kategori, tingkat, tanggal, status), detail, reject | `feat(verifikasi): …` |
 | 8 | Media: publish + add links, `publikasi.php` list | `feat(publikasi): …` |
