@@ -63,6 +63,60 @@
 		});
 	});
 
+	// ---- Dynamic subcategory list: <select data-kategori="#kategori" data-pilihan='{"akademik":[...]}'> ----
+	document.querySelectorAll('select[data-kategori][data-pilihan]').forEach(function (sub) {
+		var kategori = document.querySelector(sub.dataset.kategori);
+		var pilihan = JSON.parse(sub.dataset.pilihan);
+		if (!kategori) {
+			return;
+		}
+
+		function isiUlang() {
+			var terpilih = sub.value;
+			var daftar = pilihan[kategori.value] || [];
+			sub.innerHTML = '';
+
+			var kosong = document.createElement('option');
+			kosong.value = '';
+			kosong.textContent = daftar.length ? 'Pilih subkategori' : 'Pilih kategori terlebih dahulu';
+			sub.appendChild(kosong);
+
+			daftar.forEach(function (nama) {
+				var opsi = document.createElement('option');
+				opsi.value = nama;
+				opsi.textContent = nama;
+				opsi.selected = nama === terpilih;
+				sub.appendChild(opsi);
+			});
+			sub.disabled = daftar.length === 0;
+		}
+
+		kategori.addEventListener('change', isiUlang);
+		isiUlang();
+	});
+
+	// ---- Sorting and paging for list tables (search is done on the server) ----
+	window.aktifkanTabelData = function (selektor) {
+		if (!window.jQuery || !jQuery.fn.DataTable) {
+			return;
+		}
+		jQuery(selektor || 'table.tabel-data').DataTable({
+			searching: false,
+			order: [],
+			pageLength: 10,
+			lengthMenu: [10, 25, 50, 100],
+			columnDefs: [{ targets: 'no-sort', orderable: false }],
+			language: {
+				lengthMenu: 'Tampilkan _MENU_ data',
+				info: 'Menampilkan _START_–_END_ dari _TOTAL_ data',
+				infoEmpty: 'Tidak ada data',
+				emptyTable: 'Tidak ada data',
+				zeroRecords: 'Tidak ada data yang cocok',
+				paginate: { first: 'Awal', last: 'Akhir', next: '›', previous: '‹' }
+			}
+		});
+	};
+
 	// ---- Chart helper used by the dashboard and report pages ----
 	window.initApexChart = function (element, options) {
 		if (element && window.ApexCharts) {

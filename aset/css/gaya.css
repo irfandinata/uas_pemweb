@@ -67,6 +67,12 @@
 	color: var(--bs-success-text-emphasis);
 }
 
+/* ---- Long user text (description, rejection reason): keep line breaks ---- */
+.teks-panjang {
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+}
+
 /* ---- Statistic cards on the dashboards ---- */
 .kartu-statistik .angka {
 	font-size: 2rem;
