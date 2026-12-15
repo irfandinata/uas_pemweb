@@ -20,8 +20,9 @@ Bootstrap 5 template.
    mysql -u root -p < basis_data/rams.sql
    ```
 
-2. Copy `konfigurasi/basis_data.contoh.php` to `konfigurasi/basis_data.php` and fill in the
-   database credentials.
+2. The app connects as `root` without a password on `127.0.0.1:3306` (Laragon/XAMPP default).
+   If your MySQL differs, copy `konfigurasi/basis_data.lokal.contoh.php` to
+   `konfigurasi/basis_data.lokal.php` and change the values there (that file is not committed).
 3. Start the app from the project root:
 
    ```

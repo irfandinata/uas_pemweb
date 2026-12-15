@@ -23,7 +23,7 @@ Source spec: `../RAMS_Final_Project (1).pdf`. UI base: BVite template
 | PHP | 8.3 (Laragon, `C:\laragon\bin\php\php-8.3.30…`) |
 | MySQL | 8.4 (Laragon) |
 | Dev server | `php -S localhost:8000` from the project root (no need to move into `C:\laragon\www`) |
-| DB config | `konfigurasi/basis_data.php` reads host/user/pass/name; a `konfigurasi/basis_data.contoh.php` is committed, the real one is gitignored |
+| DB config | `konfigurasi/basis_data.php` (committed) connects with Laragon/XAMPP defaults (127.0.0.1:3306, root, no password); override in `konfigurasi/basis_data.lokal.php` (gitignored, copy from `basis_data.lokal.contoh.php`) |
 
 ## 3. Template usage (BVite)
 
@@ -86,16 +86,16 @@ masuk.php  daftar.php  keluar.php
 autentikasi.php                login handler
 proses_daftar.php              registration handler
 konfigurasi/aplikasi.php (+)   bootstrap: session, base url, url()/aset()/e(), flash
-konfigurasi/basis_data.php     mysqli connection (gitignored)
-konfigurasi/basis_data.contoh.php (+)
+konfigurasi/basis_data.php     db(): shared mysqli connection, exceptions on error
+konfigurasi/basis_data.lokal.contoh.php (+)  template for gitignored local credentials
 konfigurasi/fungsi.php (+)     helpers: e(), csrf, flash, redirect, category list, validators
 pemeriksaan/cek_autentikasi.php  pemeriksaan/cek_media.php
-pemeriksaan/cek_mahasiswa.php (+)
+pemeriksaan/cek_mahasiswa.php (+)   (guards also enforce a 2-hour idle timeout and re-read the account)
 mahasiswa/ dasbor, pengajuan, tambah_pengajuan, ubah_pengajuan, detail_pengajuan, profil (+)
 media/     dasbor, pengajuan, detail_pengajuan, publikasi, pengguna, laporan
 aksi/      simpan_pengajuan, ubah_pengajuan, hapus_pengajuan, tolak_pengajuan, simpan_publikasi,
            ubah_profil (+), simpan_pengguna (+)
-komponen/  kepala, navigasi, kaki, pesan (+ flash), ikon (+ inline SVG)
+komponen/  kepala, navigasi, kaki, pesan (+ flash), ikon (+ inline SVG), kartu_statistik (+)
 aset/css/gaya.css  aset/js/skrip.js  aset/vendor/bvite/ (+)
 basis_data/rams.sql            schema + seed (one media account, sample mahasiswa)
 docs/PLANNING.md  README.md
@@ -155,14 +155,14 @@ Single PHP array in `fungsi.php`, emitted to JS as JSON so form and server canno
 | 0 | `git init`, `.gitignore`, `.claude/rules/git-commits.md`, README | `chore(repo): …` | done |
 | 1 | `basis_data/rams.sql` (spec schema + seed) | `feat(db): …` | done |
 | 2 | `konfigurasi/aplikasi.php` (session, `url()`, `e()`, flash), BVite assets, `komponen/` layout, `gaya.css`, `skrip.js` | `feat(core)`, `feat(ui): …` | done |
-| 3 | DB connection, CSRF, validators, categories, guards (`konfigurasi/`, `pemeriksaan/`) | `feat(core): …` | |
-| 4 | Register, login, logout, `index.php` redirect | `feat(auth): …` |
+| 3 | DB connection, CSRF, validators, categories, guards (`konfigurasi/`, `pemeriksaan/`) | `feat(core): …` | done |
+| 4 | Register, login, logout (POST + CSRF), `index.php` redirect | `feat(auth): …` | done |
 | 5 | Mahasiswa: add, list + search, detail, edit/resubmit, delete | `feat(pengajuan): …` |
-| 6 | Mahasiswa dashboard + profile | `feat(mahasiswa): …` |
+| 6 | Mahasiswa dashboard + profile | `feat(mahasiswa): …` | dashboard counts done; latest list + profile open |
 | 7 | Media: list + filters (kategori, tingkat, tanggal, status), detail, reject | `feat(verifikasi): …` |
 | 8 | Media: publish + add links, `publikasi.php` list | `feat(publikasi): …` |
 | 9 | Media: users page (list, add media account) | `feat(pengguna): …` |
-| 10 | Media dashboard + `laporan.php` (by kategori, tingkat, periode; printable) | `feat(laporan): …` |
+| 10 | Media dashboard + `laporan.php` (by kategori, tingkat, periode; printable) | `feat(laporan): …` | dashboard counts done; charts + report open |
 | 11 | Manual test pass (checklist below), docs update | `test/docs: …` |
 
 ## 9. Test checklist (manual, in browser)

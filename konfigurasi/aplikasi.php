@@ -74,8 +74,11 @@ function alihkan(string $jalur): never
     exit;
 }
 
-/** Queue a one-time message; $jenis is a Bootstrap contextual class (success, danger, ...). */
-function set_flash(string $jenis, string $pesan): void
+/**
+ * Queue a one-time message; $jenis is a Bootstrap contextual class (success, danger, ...).
+ * An array of messages is rendered as a list inside one alert.
+ */
+function set_flash(string $jenis, string|array $pesan): void
 {
     $_SESSION['flash'][] = ['jenis' => $jenis, 'pesan' => $pesan];
 }

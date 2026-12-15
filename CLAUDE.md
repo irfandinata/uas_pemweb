@@ -28,5 +28,10 @@ Final project (Pemrograman Web). Spec: `../RAMS_Final_Project (1).pdf`. Plan and
 php -S localhost:8000
 ```
 
-Laragon provides PHP 8.3 and MySQL 8.4. Import `basis_data/rams.sql`, copy
-`konfigurasi/basis_data.contoh.php` to `konfigurasi/basis_data.php`.
+Laragon provides PHP 8.3 and MySQL 8.4. Import `basis_data/rams.sql`. Credentials default to
+root/no password; local overrides go in `konfigurasi/basis_data.lokal.php` (gitignored, never
+read or print it).
+
+Page skeleton: protected pages `require_once` a guard (`pemeriksaan/cek_mahasiswa.php` or
+`cek_media.php`, which define `$pengguna`); public pages `require_once konfigurasi/fungsi.php`.
+Handlers start with `wajib_post('<page to return to>')`; forms include `csrf_field()`.
