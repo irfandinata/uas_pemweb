@@ -100,11 +100,11 @@ require __DIR__ . '/../komponen/navigasi.php';
     $detail = url('mahasiswa/detail_pengajuan.php?id=' . (int) $baris['id_pengajuan']);
 ?>
 								<tr>
-									<td>
+									<td class="kolom-utama">
 										<a class="fw-semibold" href="<?= e($detail) ?>"><?= e($baris['judul']) ?></a>
 										<div class="small text-muted"><?= e($baris['nama_kegiatan']) ?> · <?= e($baris['capaian']) ?></div>
 									</td>
-									<td>
+									<td class="text-nowrap">
 										<?= e(KATEGORI[$baris['kategori']]['label'] ?? $baris['kategori']) ?>
 										<div class="small text-muted"><?= e($baris['subkategori']) ?></div>
 									</td>
