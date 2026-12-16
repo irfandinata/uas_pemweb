@@ -1,14 +1,17 @@
 <?php
 /**
  * Tim Media detail / review page (spec §6.3). The submission data comes first. Terkirim: two
- * decision buttons, each opening a dialog — reject with a reason (aksi/tolak_pengajuan.php) or
- * accept and record the publication link (aksi/simpan_publikasi.php). Terbit: add another link.
+ * decision buttons in the page header (always visible), each opening a dialog — reject with a
+ * reason (aksi/tolak_pengajuan.php) or accept and record the publication link
+ * (aksi/simpan_publikasi.php). A resubmission shows the last rejection reason on top.
+ * Terbit: add another link.
  */
 
 declare(strict_types=1);
 
 require_once __DIR__ . '/../pemeriksaan/cek_media.php';
 require_once __DIR__ . '/../konfigurasi/pengajuan.php';
+require_once __DIR__ . '/../komponen/ikon.php';
 
 $data = ambil_pengajuan(id_dari(kueri('id')));
 if ($data === null) {
@@ -37,37 +40,40 @@ if ($data['status'] === 'terkirim') {
 }
 $pesan_dialog = $dialog_buka !== null ? ambil_flash() : [];
 
+// Latest rejection (history is newest first), shown above the data of a resubmission.
+$tolak_terakhir = null;
+if ($data['status'] === 'terkirim') {
+    foreach ($riwayat as $r) {
+        if ($r['keputusan'] === 'tolak') {
+            $tolak_terakhir = $r;
+            break;
+        }
+    }
+}
+
+$aksi_header = $data['status'] === 'terkirim'
+    ? '<button type="button" class="btn btn-sm btn-outline-danger d-inline-flex align-items-center text-nowrap" data-bs-toggle="modal" data-bs-target="#dialog-tolak">'
+        . ikon('tolak', 16, 'me-1') . 'Tolak</button>'
+        . '<button type="button" class="btn btn-sm btn-success d-inline-flex align-items-center text-nowrap" data-bs-toggle="modal" data-bs-target="#dialog-terima">'
+        . ikon('terbit', 16, 'me-1') . 'Terima</button>'
+    : '';
+
 $judul_halaman = 'Pemeriksaan Pengajuan';
 $menu_aktif    = 'pengajuan';
 $remah         = [['Daftar Pengajuan', 'media/pengajuan.php'], ['Detail', null]];
 require __DIR__ . '/../komponen/kepala.php';
 require __DIR__ . '/../komponen/navigasi.php';
 ?>
+<?php if ($tolak_terakhir !== null): ?>
+			<div class="alert alert-warning mb-3">
+				<div class="fw-semibold">Kiriman ulang setelah ditolak</div>
+				<div class="small mb-1">Periksa apakah alasan penolakan terakhir (<?= e(format_tanggal($tolak_terakhir['diperiksa_pada'], true)) ?>, <?= e($tolak_terakhir['pemeriksa']) ?>) sudah diperbaiki:</div>
+				<div class="teks-panjang fst-italic"><?= e((string) $tolak_terakhir['catatan']) ?></div>
+			</div>
+<?php endif; ?>
 <?php require __DIR__ . '/../komponen/rincian_pengajuan.php'; ?>
 
 <?php if ($data['status'] === 'terkirim'): ?>
-			<div class="card mt-3 border-primary">
-				<div class="card-body d-flex flex-column flex-md-row gap-3 align-items-md-center justify-content-between">
-					<div>
-						<h5 class="card-title mb-1">Keputusan Pemeriksaan</h5>
-						<p class="small text-muted mb-0">
-<?php if ($riwayat !== []): ?>
-							Pengajuan ini kiriman ulang setelah ditolak. Periksa apakah alasan penolakan sebelumnya sudah diperbaiki.
-<?php else: ?>
-							Periksa data di atas, lalu tolak dengan alasan atau terima dan catat tautan publikasinya.
-<?php endif; ?>
-						</p>
-					</div>
-					<div class="d-flex gap-2 flex-shrink-0">
-						<button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#dialog-tolak">
-							<?= ikon('tolak', 18, 'me-1') ?>Tolak
-						</button>
-						<button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#dialog-terima">
-							<?= ikon('terbit', 18, 'me-1') ?>Terima
-						</button>
-					</div>
-				</div>
-			</div>
 
 			<div class="modal fade" id="dialog-tolak" tabindex="-1" aria-labelledby="judul-dialog-tolak" aria-hidden="true"<?= $dialog_buka === 'tolak' ? ' data-buka="1"' : '' ?>>
 				<div class="modal-dialog modal-dialog-centered">
