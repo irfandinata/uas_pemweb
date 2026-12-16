@@ -283,3 +283,59 @@ div.dataTables_wrapper div.dataTables_info {
 	color: var(--bs-secondary-color);
 	font-size: 0.875rem;
 }
+
+/* ---- Auth pages (body.auth): calmer fields. Soft fill at rest; on focus a white field, a
+   theme-colour border and a light ring instead of the template's coloured text and drop shadow.
+   The password field and its show / hide button behave as one field. ---- */
+.auth .form-control,
+.auth .tombol-sandi {
+	background-color: var(--bs-tertiary-bg);
+	border-color: var(--bs-border-color);
+	transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.auth .form-control::placeholder {
+	color: var(--bs-secondary-color);
+	opacity: 0.7;
+}
+.auth .form-control:hover,
+.auth .input-group:hover > .form-control,
+.auth .input-group:hover > .tombol-sandi {
+	border-color: rgba(var(--bs-body-color-rgb), 0.3);
+}
+.auth .form-control:focus {
+	outline: none; /* the template draws a dashed outline; the ring below replaces it */
+	color: var(--bs-body-color);
+	caret-color: var(--primary-color);
+	background-color: var(--bs-body-bg);
+	border-color: var(--primary-color);
+	box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.16);
+}
+.auth .input-group {
+	border-radius: var(--bs-border-radius);
+	transition: box-shadow 0.15s ease;
+}
+.auth .input-group > .form-control {
+	border-right: 0;
+}
+.auth .input-group > .form-control:focus {
+	box-shadow: none;
+}
+.auth .input-group:focus-within {
+	box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.16);
+}
+.auth .input-group:focus-within > .form-control,
+.auth .input-group:focus-within > .tombol-sandi {
+	background-color: var(--bs-body-bg);
+	border-color: var(--primary-color);
+}
+.auth .input-group > .tombol-sandi:focus-visible {
+	outline: none;
+	color: var(--bs-emphasis-color);
+	background-color: rgba(var(--primary-rgb), 0.12);
+	box-shadow: none;
+}
+/* The label of the active field reads a little stronger. */
+.auth li:focus-within > .form-label {
+	color: var(--bs-emphasis-color);
+	font-weight: 600;
+}
