@@ -16,6 +16,8 @@ Final project (Pemrograman Web). Spec: `../RAMS_Final_Project (1).pdf`. Plan and
 
 - Text shown to users (UI, validation messages) in Indonesian; code comments and docs in English.
 - UI is the BVite Bootstrap 5 template, prebuilt assets in `aset/vendor/bvite/` (no npm build).
+  Fonts are self-hosted (`aset/css/huruf.css` → `aset/vendor/fonts/`); the CSP allows no
+  third-party origin, so never add CDN links.
   Custom CSS in `aset/css/gaya.css`, custom JS in `aset/js/skrip.js`. The template's `main.js`
   is not used.
 - Pages include `komponen/kepala.php`, `komponen/navigasi.php`, `komponen/kaki.php`; links and

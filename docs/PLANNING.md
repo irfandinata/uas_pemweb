@@ -153,9 +153,10 @@ Single PHP array in `fungsi.php`, emitted to JS as JSON so form and server canno
 - Time zone: `ZONA_WAKTU` in `konfigurasi/aplikasi.php` (Asia/Makassar, WITA); the MySQL session gets the same offset so `NOW()` and PHP times agree.
 - Response headers (`konfigurasi/aplikasi.php`): CSP with a per-request nonce for the two inline
   scripts (`csp_nonce()`; no inline event handlers — print buttons use `data-cetak`), frame,
-  nosniff, referrer and permissions headers; HSTS + `Secure` cookie on HTTPS. Google Fonts is the
-  only third-party origin (template fonts); the template's unused CDN icon imports were removed
-  from `aset/vendor/bvite/css/style.min.css`.
+  nosniff, referrer and permissions headers; HSTS + `Secure` cookie on HTTPS. No third-party origin:
+  the template's DM Sans / Jost are self-hosted (`aset/css/huruf.css`, `aset/vendor/fonts/`, latin
+  + latin-ext variable woff2, SIL OFL 1.1), and every CDN `@import` was removed from
+  `aset/vendor/bvite/css/style.min.css`.
 - Errors are displayed only in development (`mode_pengembangan()`: php -S, or a direct request
   from 127.0.0.1/::1); otherwise logged, with a generic 500 page.
 - Login throttling (`konfigurasi/batas_percobaan.php`): 5 failures per e-mail + IP or 20 per IP in
