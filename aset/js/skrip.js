@@ -208,7 +208,7 @@
 					horizontal: horizontal,
 					borderRadius: 4,
 					borderRadiusApplication: 'end',
-					columnWidth: '55%',
+					columnWidth: '38%',
 					barHeight: '60%'
 				}
 			},

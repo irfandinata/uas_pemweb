@@ -90,22 +90,26 @@
 
 /* ---- Submission status badges ---- */
 .badge-status {
-	font-weight: 600;
-	padding: 0.4em 0.75em;
+	display: inline-block;
+	min-width: 5.5rem;
+	padding: 0.35em 0.75em;
 	border-radius: 50rem;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	line-height: 1.3;
+	text-align: center;
+	white-space: nowrap;
+	color: var(--warna-status);
+	background: rgba(var(--warna-status-rgb), 0.12);
 }
-.badge-status.status-terkirim {
-	background: rgba(var(--bs-primary-rgb), 0.15);
-	color: var(--bs-primary-text-emphasis);
-}
-.badge-status.status-tolak {
-	background: rgba(var(--bs-danger-rgb), 0.15);
-	color: var(--bs-danger-text-emphasis);
-}
-.badge-status.status-terbit {
-	background: rgba(var(--bs-success-rgb), 0.15);
-	color: var(--bs-success-text-emphasis);
-}
+/* Muted slate / brick / leaf tones; text >= 5:1 on its tint in both themes. */
+.status-terkirim { --warna-status: #2f5d8a; --warna-status-rgb: 47, 93, 138; }
+.status-tolak    { --warna-status: #a2402f; --warna-status-rgb: 162, 64, 47; }
+.status-terbit   { --warna-status: #2f6f45; --warna-status-rgb: 47, 111, 69; }
+[data-bs-theme="dark"] .badge-status { background: rgba(var(--warna-status-rgb), 0.18); }
+[data-bs-theme="dark"] .status-terkirim { --warna-status: #9cc0e4; --warna-status-rgb: 156, 192, 228; }
+[data-bs-theme="dark"] .status-tolak    { --warna-status: #eba193; --warna-status-rgb: 235, 161, 147; }
+[data-bs-theme="dark"] .status-terbit   { --warna-status: #95cfa5; --warna-status-rgb: 149, 207, 165; }
 
 /* ---- Long user text (description, rejection reason): keep line breaks ---- */
 .teks-panjang {
@@ -147,9 +151,26 @@
 	}
 }
 
-/* Category group rows in the report: a tint that follows the light / dark theme. */
-.baris-kelompok > * {
-	--bs-table-bg-type: var(--bs-secondary-bg);
+/* ---- Recap tables (media/laporan.php): compact rows, plain group rows, ruled total ---- */
+.card .tabel-rekap > :not(caption) > * > * {
+	padding-top: 0.55rem;
+	padding-bottom: 0.55rem;
+}
+.tabel-rekap .baris-kelompok > * {
+	font-weight: 600;
+	border-top: var(--bs-border-width) solid var(--bs-border-color);
+}
+.tabel-rekap .baris-anak > td:first-child {
+	padding-left: 1.85rem;
+	color: var(--bs-secondary-color);
+}
+.tabel-rekap > tfoot > tr > * {
+	font-weight: 700;
+	border-top: 2px solid var(--bs-emphasis-color);
+	border-bottom: 0;
+}
+.tabel-rekap .kolom-angka {
+	width: 5.5rem;
 }
 
 /* Numbers in report tables line up by digit. */
@@ -157,13 +178,13 @@
 	font-variant-numeric: tabular-nums;
 }
 
-/* ---- Bar charts (skrip.js renders .grafik-batang). Steps of the theme cyan validated for
-   >= 3:1 against each surface (the theme's #00B8D6 is only 2.4:1 on white). ---- */
+/* ---- Bar charts (skrip.js renders .grafik-batang). A muted steel blue, validated with the
+   dataviz palette checks (chroma >= 0.10, >= 3:1 against the card surface in each theme). ---- */
 :root {
-	--grafik-batang: #0089a3;
+	--grafik-batang: #3a6ea8;
 }
 [data-bs-theme="dark"] {
-	--grafik-batang: #00a9c4;
+	--grafik-batang: #5f97cf;
 }
 .grafik-batang {
 	min-height: 260px;
