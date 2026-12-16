@@ -339,3 +339,12 @@ div.dataTables_wrapper div.dataTables_info {
 	color: var(--bs-emphasis-color);
 	font-weight: 600;
 }
+
+/* Auth pages: the template fixes .auth-body to the viewport height, so a tall form (daftar.php
+   on a phone) spilled over the logo and the footer. Let it grow with its content instead. */
+body.auth main .auth-body {
+	height: auto;
+	min-height: calc(100vh - 150px);
+	padding-top: 1rem;
+	padding-bottom: 1rem;
+}
