@@ -59,11 +59,10 @@ if (PHP_SAPI !== 'cli') {
 
     if (!headers_sent()) {
         // Scripts: own files and nonce-tagged inline blocks only. Styles allow inline because
-        // ApexCharts and SweetAlert2 set style attributes at runtime; Google Fonts serves the
-        // template's DM Sans / Jost (imported by aset/vendor/bvite/css/style.min.css).
+        // ApexCharts and SweetAlert2 set style attributes at runtime. Fonts are served locally
+        // (aset/css/huruf.css), so no third-party origin is allowed.
         header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-" . csp_nonce() . "'; "
-            . "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; "
-            . "font-src 'self' data: https://fonts.gstatic.com; "
+            . "style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; "
             . "connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
         header('X-Frame-Options: DENY');
         header('X-Content-Type-Options: nosniff');
