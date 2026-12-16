@@ -168,8 +168,11 @@ Single PHP array in `fungsi.php`, emitted to JS as JSON so form and server canno
 - Seed passwords (`KATA_SANDI_CONTOH`) trigger a change-password warning on login and are refused
   as new passwords.
 - Charts: `.grafik-batang[data-grafik]` (skrip.js, ApexCharts), one series in `--grafik-batang` —
-  theme-cyan steps validated for >= 3:1 on each surface (#00B8D6 itself is 2.4:1 on white);
-  they re-render on a theme switch (`rams:tema` event). Reports always show the numbers as tables.
+  a muted steel blue (#3a6ea8 light / #5f97cf dark) that passes the dataviz palette checks
+  (chroma >= 0.10, >= 3:1 on the card surface); they re-render on a theme switch (`rams:tema`
+  event). Reports always show the numbers as tables.
+- Status badges (`badge_status()`): muted slate / brick / leaf tones per theme, text >= 5:1 on its
+  tint, fixed minimum width so columns line up.
 - Locks use plain `SELECT … FOR UPDATE` (no `FOR UPDATE OF`) so the app also runs on MariaDB/XAMPP.
 - Spec has no "aktif" column, so an account that owns data (pengajuan, riwayat, publikasi) cannot
   be deleted (FK, checked in a transaction); nobody can delete their own account. The role is
