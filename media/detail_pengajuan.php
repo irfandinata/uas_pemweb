@@ -1,7 +1,8 @@
 <?php
 /**
- * Tim Media detail / review page (spec §6.3). Terkirim: reject (aksi/tolak_pengajuan.php) or
- * publish (aksi/simpan_publikasi.php). Terbit: add another publication link.
+ * Tim Media detail / review page (spec §6.3). The submission data comes first. Terkirim: two
+ * decision buttons, each opening a dialog — reject with a reason (aksi/tolak_pengajuan.php) or
+ * accept and record the publication link (aksi/simpan_publikasi.php). Terbit: add another link.
  */
 
 declare(strict_types=1);
@@ -25,55 +26,109 @@ $pengusul  = [
 ];
 $lama = ambil_input_lama();
 
+// After a refused decision, reopen its dialog with the old input and show the messages inside it.
+$dialog_buka = null;
+if ($data['status'] === 'terkirim') {
+    if (isset($lama['catatan'])) {
+        $dialog_buka = 'tolak';
+    } elseif (isset($lama['tautan_publikasi'])) {
+        $dialog_buka = 'terima';
+    }
+}
+$pesan_dialog = $dialog_buka !== null ? ambil_flash() : [];
+
 $judul_halaman = 'Pemeriksaan Pengajuan';
 $menu_aktif    = 'pengajuan';
 $remah         = [['Daftar Pengajuan', 'media/pengajuan.php'], ['Detail', null]];
-$css_tambahan  = ['sweetalert2'];
-$js_tambahan   = ['sweetalert2'];
 require __DIR__ . '/../komponen/kepala.php';
 require __DIR__ . '/../komponen/navigasi.php';
 ?>
+<?php require __DIR__ . '/../komponen/rincian_pengajuan.php'; ?>
+
 <?php if ($data['status'] === 'terkirim'): ?>
-			<div class="card mb-3 border-primary">
-				<div class="card-header">
-					<h5 class="card-title mb-0">Keputusan Pemeriksaan</h5>
-				</div>
-				<div class="card-body">
+			<div class="card mt-3 border-primary">
+				<div class="card-body d-flex flex-column flex-md-row gap-3 align-items-md-center justify-content-between">
+					<div>
+						<h5 class="card-title mb-1">Keputusan Pemeriksaan</h5>
+						<p class="small text-muted mb-0">
 <?php if ($riwayat !== []): ?>
-					<p class="small text-muted">Pengajuan ini kiriman ulang setelah ditolak. Periksa apakah alasan penolakan sebelumnya sudah diperbaiki.</p>
+							Pengajuan ini kiriman ulang setelah ditolak. Periksa apakah alasan penolakan sebelumnya sudah diperbaiki.
+<?php else: ?>
+							Periksa data di atas, lalu tolak dengan alasan atau terima dan catat tautan publikasinya.
 <?php endif; ?>
-					<div class="row g-4">
-						<div class="col-lg-6">
-							<h6 class="fw-bold">Tolak</h6>
-							<form method="post" action="<?= e(url('aksi/tolak_pengajuan.php')) ?>" novalidate
-								data-konfirmasi="Tolak pengajuan ini? Mahasiswa akan melihat alasan penolakan dan dapat memperbaikinya.">
-								<?= csrf_field() ?>
-								<input type="hidden" name="id_pengajuan" value="<?= $id ?>">
-								<label class="form-label" for="catatan">Alasan penolakan <span class="text-danger">*</span></label>
-								<textarea class="form-control mb-2" id="catatan" name="catatan" rows="4" maxlength="2000" required
-									placeholder="Jelaskan data yang kurang atau perlu diperbaiki."><?= e($lama['catatan'] ?? '') ?></textarea>
-								<button type="submit" class="btn btn-danger">Tolak Pengajuan</button>
-							</form>
-						</div>
-						<div class="col-lg-6">
-							<h6 class="fw-bold">Layak — Terbitkan</h6>
-							<p class="small text-muted">Publikasikan prestasi melalui media resmi program studi terlebih dahulu, lalu catat tautannya di sini. Sampai tautan dicatat, status tetap <strong>Terkirim</strong>.</p>
-<?php $terbit = true; require __DIR__ . '/../komponen/form_publikasi.php'; ?>
-						</div>
+						</p>
+					</div>
+					<div class="d-flex gap-2 flex-shrink-0">
+						<button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#dialog-tolak">
+							<?= ikon('tolak', 18, 'me-1') ?>Tolak
+						</button>
+						<button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#dialog-terima">
+							<?= ikon('terbit', 18, 'me-1') ?>Terima
+						</button>
 					</div>
 				</div>
 			</div>
+
+			<div class="modal fade" id="dialog-tolak" tabindex="-1" aria-labelledby="judul-dialog-tolak" aria-hidden="true"<?= $dialog_buka === 'tolak' ? ' data-buka="1"' : '' ?>>
+				<div class="modal-dialog modal-dialog-centered">
+					<form class="modal-content" method="post" action="<?= e(url('aksi/tolak_pengajuan.php')) ?>" novalidate data-validasi>
+						<div class="modal-header">
+							<h5 class="modal-title" id="judul-dialog-tolak">Tolak Pengajuan</h5>
+							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+						</div>
+						<div class="modal-body">
+<?php if ($dialog_buka === 'tolak') { $daftar_flash = $pesan_dialog; require __DIR__ . '/../komponen/pesan.php'; unset($daftar_flash); } ?>
+							<p class="small text-muted">Mahasiswa akan melihat alasan ini dan dapat memperbaiki lalu mengirim ulang pengajuannya.</p>
+							<?= csrf_field() ?>
+							<input type="hidden" name="id_pengajuan" value="<?= $id ?>">
+							<label class="form-label" for="catatan">Alasan penolakan <span class="text-danger">*</span></label>
+							<textarea class="form-control" id="catatan" name="catatan" rows="5" maxlength="2000" required data-fokus
+								placeholder="Jelaskan data yang kurang atau perlu diperbaiki."><?= e($lama['catatan'] ?? '') ?></textarea>
+							<div class="invalid-feedback">Alasan penolakan wajib diisi.</div>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+							<button type="submit" class="btn btn-danger">Tolak Pengajuan</button>
+						</div>
+					</form>
+				</div>
+			</div>
+
+			<div class="modal fade" id="dialog-terima" tabindex="-1" aria-labelledby="judul-dialog-terima" aria-hidden="true"<?= $dialog_buka === 'terima' ? ' data-buka="1"' : '' ?>>
+				<div class="modal-dialog modal-dialog-centered modal-lg">
+					<form class="modal-content" method="post" action="<?= e(url('aksi/simpan_publikasi.php')) ?>" novalidate data-validasi>
+						<div class="modal-header">
+							<h5 class="modal-title" id="judul-dialog-terima">Terima dan Terbitkan</h5>
+							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+						</div>
+						<div class="modal-body">
+<?php if ($dialog_buka === 'terima') { $daftar_flash = $pesan_dialog; require __DIR__ . '/../komponen/pesan.php'; unset($daftar_flash); } ?>
+							<p class="small text-muted">Publikasikan prestasi melalui media resmi program studi terlebih dahulu, lalu catat tautannya di sini. Setelah disimpan status menjadi <strong>Terbit</strong> dan mahasiswa tidak dapat mengubahnya lagi.</p>
+							<?= csrf_field() ?>
+							<input type="hidden" name="id_pengajuan" value="<?= $id ?>">
+<?php $terbit = true; require __DIR__ . '/../komponen/form_publikasi.php'; ?>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+							<button type="submit" class="btn btn-success">Terbitkan</button>
+						</div>
+					</form>
+				</div>
+			</div>
 <?php elseif ($data['status'] === 'terbit'): ?>
-			<div class="card mb-3">
+			<div class="card mt-3">
 				<div class="card-header"><h5 class="card-title mb-0">Tambah Tautan Publikasi</h5></div>
 				<div class="card-body">
 					<p class="small text-muted">Prestasi ini sudah terbit. Tambahkan tautan bila dipublikasikan juga di media lain.</p>
+					<form method="post" action="<?= e(url('aksi/simpan_publikasi.php')) ?>" novalidate data-validasi>
+						<?= csrf_field() ?>
+						<input type="hidden" name="id_pengajuan" value="<?= $id ?>">
 <?php $terbit = false; require __DIR__ . '/../komponen/form_publikasi.php'; ?>
+						<button type="submit" class="btn btn-outline-success mt-3">Tambah Tautan</button>
+					</form>
 				</div>
 			</div>
 <?php elseif ($data['status'] === 'tolak'): ?>
-			<div class="alert alert-secondary">Pengajuan ditolak dan menunggu perbaikan dari mahasiswa.</div>
+			<div class="alert alert-secondary mt-3 mb-0">Pengajuan ditolak dan menunggu perbaikan dari mahasiswa.</div>
 <?php endif; ?>
-
-<?php require __DIR__ . '/../komponen/rincian_pengajuan.php'; ?>
 <?php require __DIR__ . '/../komponen/kaki.php'; ?>

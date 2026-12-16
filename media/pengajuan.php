@@ -149,11 +149,11 @@ require __DIR__ . '/../komponen/navigasi.php';
     $detail = url('media/detail_pengajuan.php?id=' . (int) $baris['id_pengajuan']);
 ?>
 								<tr>
-									<td>
+									<td class="kolom-utama">
 										<a class="fw-semibold" href="<?= e($detail) ?>"><?= e($baris['judul']) ?></a>
 										<div class="small text-muted"><?= e($baris['nama_kegiatan']) ?> · <?= e($baris['capaian']) ?></div>
 									</td>
-									<td>
+									<td class="text-nowrap">
 										<?= e($baris['nama_pengusul']) ?>
 										<div class="small text-muted"><?= e($baris['nim_pengusul'] ?? '-') ?></div>
 									</td>

@@ -15,6 +15,7 @@ wajib_post($kembali);
 
 $catatan = input('catatan');
 if ($catatan === '') {
+    simpan_input_lama();
     set_flash('danger', 'Alasan penolakan wajib diisi.');
     alihkan($kembali);
 }
