@@ -29,8 +29,14 @@ require __DIR__ . '/komponen/kepala.php';
 					</li>
 					<li class="col-12">
 						<label class="form-label" for="kata_sandi">Kata sandi</label>
-						<input type="password" class="form-control form-control-lg" id="kata_sandi" name="kata_sandi"
-							autocomplete="current-password" required>
+						<div class="input-group">
+							<input type="password" class="form-control form-control-lg" id="kata_sandi" name="kata_sandi"
+								autocomplete="current-password" required>
+							<button type="button" class="btn tombol-sandi" data-lihat-sandi="#kata_sandi"
+								aria-pressed="false" aria-label="Tampilkan kata sandi" title="Tampilkan kata sandi">
+								<?= ikon('mata', 20, 'ikon-mata') ?><?= ikon('mata-tutup', 20, 'ikon-mata-tutup') ?>
+							</button>
+						</div>
 					</li>
 					<li class="col-12 my-lg-4">
 						<button type="submit" class="btn btn-lg w-100 btn-primary text-uppercase">Masuk</button>
