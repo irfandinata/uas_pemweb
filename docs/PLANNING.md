@@ -35,7 +35,7 @@ are copied into `aset/vendor/bvite/`:
 | `css/style.min.css` | Whole theme (layout, sidebar, cards, forms) |
 | `bundles/libscripts.bundle.js` | Bootstrap + jQuery + ApexCharts + PureCounter |
 | `bundles/dataTables.bundle.js`, `css/dataTables.min.css` | Lists (pengajuan, pengguna) |
-| `bundles/sweetalert2.bundle.js`, `css/sweetalert2.min.css` | Delete / reject confirmations |
+| `bundles/sweetalert2.bundle.js`, `css/sweetalert2.min.css` | Delete confirmations |
 | `fonts/fontawesome-webfont.*` | Icon font referenced by the CSS (the template's stock-photo login image is replaced by an own panel in `kepala.php`) |
 
 The template's `js/main.js` is **not** used: it throws when the demo settings panel is absent.
@@ -57,7 +57,11 @@ Layout contract — a page sets these before including the components:
 Order: `require konfigurasi/aplikasi.php` → guards → `kepala.php` → `navigasi.php` (not on
 auth pages) → content → `kaki.php`. The logged-in user is `$_SESSION['pengguna']` with keys
 `id`, `nama`, `surel`, `peran` (`pengguna_masuk()`). `<form data-konfirmasi="…">` asks for
-confirmation (SweetAlert2 when loaded, otherwise `confirm()`).
+confirmation (SweetAlert2 when loaded, otherwise `confirm()`). `<form novalidate data-validasi>`
+runs the browser check first and shows the Bootstrap `.invalid-feedback` texts. `[data-lihat-sandi]`
+toggles a password field. The Tim Media review page shows the data first, then two buttons
+(Tolak / Terima) that open Bootstrap dialogs; a decision refused by the server reopens its dialog
+(`data-buka="1"`) with the messages inside (`$daftar_flash` for `komponen/pesan.php`).
 
 Page mapping (template page → RAMS page):
 
