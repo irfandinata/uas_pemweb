@@ -256,7 +256,7 @@ require __DIR__ . '/../komponen/navigasi.php';
 							<tbody>
 <?php foreach ($daftar as $baris): ?>
 								<tr<?= (int) $baris['id_pengguna'] === $id_ubah ? ' class="table-active"' : '' ?>>
-									<td class="fw-semibold">
+									<td class="fw-semibold text-nowrap">
 										<?= e($baris['nama_lengkap']) ?>
 <?php if ((int) $baris['id_pengguna'] === $pengguna['id']): ?>
 										<span class="badge bg-info-subtle text-info-emphasis ms-1">Anda</span>
