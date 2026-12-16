@@ -59,8 +59,9 @@ auth pages) → content → `kaki.php`. The logged-in user is `$_SESSION['penggu
 `id`, `nama`, `surel`, `peran` (`pengguna_masuk()`). `<form data-konfirmasi="…">` asks for
 confirmation (SweetAlert2 when loaded, otherwise `confirm()`). `<form novalidate data-validasi>`
 runs the browser check first and shows the Bootstrap `.invalid-feedback` texts. `[data-lihat-sandi]`
-toggles a password field. The Tim Media review page shows the data first, then two buttons
-(Tolak / Terima) that open Bootstrap dialogs; a decision refused by the server reopens its dialog
+toggles a password field. The Tim Media review page shows the data first (a resubmission opens with
+the last rejection reason) and keeps two buttons (Tolak / Terima) in the page header, which stays
+visible while scrolling; they open Bootstrap dialogs; a decision refused by the server reopens its dialog
 (`data-buka="1"`) with the messages inside (`$daftar_flash` for `komponen/pesan.php`).
 
 Page mapping (template page → RAMS page):
