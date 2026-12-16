@@ -131,11 +131,11 @@ require __DIR__ . '/../komponen/navigasi.php';
 <?php foreach ($daftar as $baris): ?>
 								<tr>
 									<td data-order="<?= e($baris['diterbitkan_pada']) ?>" class="text-nowrap"><?= e(format_tanggal($baris['diterbitkan_pada'], true)) ?></td>
-									<td>
+									<td class="kolom-utama">
 										<a class="fw-semibold" href="<?= e(url('media/detail_pengajuan.php?id=' . (int) $baris['id_pengajuan'])) ?>"><?= e($baris['judul']) ?></a>
 										<div class="small text-muted"><?= e($baris['capaian']) ?> · <?= e(TINGKAT[$baris['tingkat_kegiatan']] ?? $baris['tingkat_kegiatan']) ?></div>
 									</td>
-									<td>
+									<td class="text-nowrap">
 										<?= e($baris['nama_mahasiswa']) ?>
 										<div class="small text-muted"><?= e($baris['nim'] ?? '-') ?></div>
 									</td>
