@@ -87,10 +87,8 @@ foreach (array_slice(preg_split('/\s+/', trim($pengguna_aktif['nama'])) ?: [], 0
 								<li><a class="dropdown-item rounded-pill" href="<?= e(url('mahasiswa/profil.php')) ?>">Profil Saya</a></li>
 							</ul>
 <?php endif; ?>
-							<form method="post" action="<?= e(url('keluar.php')) ?>" class="mt-3">
-								<?= csrf_field() ?>
-								<button type="submit" class="btn py-2 btn-primary w-100 rounded-pill">Keluar</button>
-							</form>
+							<button type="button" class="btn py-2 btn-primary w-100 rounded-pill mt-3"
+								data-bs-toggle="modal" data-bs-target="#dialog-keluar">Keluar</button>
 						</div>
 					</li>
 				</ul>
@@ -122,19 +120,36 @@ foreach (array_slice(preg_split('/\s+/', trim($pengguna_aktif['nama'])) ?: [], 0
 						</ul>
 						<ul class="list-unstyled mb-4 menu-list">
 							<li>
-								<form method="post" action="<?= e(url('keluar.php')) ?>">
-									<?= csrf_field() ?>
-									<button type="submit" class="menu-tombol">
-										<?= ikon('keluar') ?>
-										<span class="mx-2">Keluar</span>
-									</button>
-								</form>
+								<button type="button" class="menu-tombol" data-bs-toggle="modal" data-bs-target="#dialog-keluar">
+									<?= ikon('keluar') ?>
+									<span class="mx-2">Keluar</span>
+								</button>
 							</li>
 						</ul>
 					</div>
 				</div>
 			</nav>
 		</aside>
+
+		<!-- Logout confirmation: both Keluar buttons open it; logout itself is a POST with CSRF. -->
+		<div class="modal fade" id="dialog-keluar" tabindex="-1" aria-labelledby="judul-dialog-keluar" aria-hidden="true">
+			<div class="modal-dialog modal-dialog-centered modal-sm">
+				<form class="modal-content" method="post" action="<?= e(url('keluar.php')) ?>">
+					<?= csrf_field() ?>
+					<div class="modal-header">
+						<h5 class="modal-title" id="judul-dialog-keluar">Keluar dari <?= e(NAMA_APLIKASI) ?>?</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+					</div>
+					<div class="modal-body">
+						<p class="mb-0">Sesi Anda akan diakhiri. Untuk kembali, Anda perlu masuk lagi dengan surel dan kata sandi.</p>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+						<button type="submit" class="btn btn-danger">Keluar</button>
+					</div>
+				</form>
+			</div>
+		</div>
 
 		<!-- start: page header area -->
 		<div class="px-md-4 px-2 py-2 page-header" data-bs-theme="none">

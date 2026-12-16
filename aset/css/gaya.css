@@ -65,7 +65,7 @@
 	font-weight: 600;
 }
 
-/* Logout is a POST form; make its button look like a sidebar link. */
+/* The sidebar Keluar button (opens the logout dialog) looks like a sidebar link. */
 .menu-list .menu-tombol {
 	display: flex;
 	align-items: center;
