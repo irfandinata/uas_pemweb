@@ -43,6 +43,54 @@
 		});
 	}
 
+	// ---- Show / hide a password: <button data-lihat-sandi="#field" aria-pressed="false"> ----
+	document.querySelectorAll('[data-lihat-sandi]').forEach(function (tombol) {
+		var isian = document.querySelector(tombol.dataset.lihatSandi);
+		if (!isian) {
+			return;
+		}
+		tombol.addEventListener('click', function () {
+			var lihat = isian.type === 'password';
+			var label = lihat ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi';
+			isian.type = lihat ? 'text' : 'password';
+			tombol.setAttribute('aria-pressed', lihat ? 'true' : 'false');
+			tombol.setAttribute('aria-label', label);
+			tombol.title = label;
+			isian.focus();
+		});
+	});
+
+	// ---- Browser check before submit: <form novalidate data-validasi> shows Bootstrap's
+	//      .invalid-feedback texts (Indonesian); the server validates again. Registered before the
+	//      confirmation handler so an invalid form never asks for confirmation. ----
+	document.querySelectorAll('form[data-validasi]').forEach(function (form) {
+		form.addEventListener('submit', function (event) {
+			if (!form.checkValidity()) {
+				event.preventDefault();
+				event.stopImmediatePropagation();
+				form.classList.add('was-validated');
+				var salah = form.querySelector(':invalid');
+				if (salah) {
+					salah.focus();
+				}
+			}
+		});
+	});
+
+	// ---- Dialogs: focus the [data-fokus] field on open; open <div class="modal" data-buka="1">
+	//      on load (a refused decision comes back with its dialog open) ----
+	document.querySelectorAll('.modal').forEach(function (dialog) {
+		dialog.addEventListener('shown.bs.modal', function () {
+			var isian = dialog.querySelector('[data-fokus]');
+			if (isian) {
+				isian.focus();
+			}
+		});
+		if (dialog.dataset.buka === '1' && window.bootstrap) {
+			bootstrap.Modal.getOrCreateInstance(dialog).show();
+		}
+	});
+
 	// ---- Confirmation before submitting destructive forms: <form data-konfirmasi="..."> ----
 	document.querySelectorAll('form[data-konfirmasi]').forEach(function (form) {
 		form.addEventListener('submit', function (event) {

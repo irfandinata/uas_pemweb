@@ -1,9 +1,12 @@
 <?php
-/** Flash messages queued with set_flash(), rendered as dismissible alerts. */
+/**
+ * Flash messages queued with set_flash(), rendered as dismissible alerts. A page may pass
+ * $daftar_flash (from ambil_flash()) to render them somewhere else, e.g. inside a dialog.
+ */
 
 declare(strict_types=1);
 
-foreach (ambil_flash() as $flash):
+foreach ($daftar_flash ?? ambil_flash() as $flash):
     $jenis = in_array($flash['jenis'], ['success', 'danger', 'warning', 'info'], true) ? $flash['jenis'] : 'info';
 ?>
 			<div class="alert alert-<?= $jenis ?> alert-dismissible fade show" role="alert">

@@ -168,3 +168,97 @@
 .grafik-batang {
 	min-height: 260px;
 }
+
+/* ---- Show / hide password button inside an .input-group (skrip.js, [data-lihat-sandi]) ---- */
+.tombol-sandi {
+	border: var(--bs-border-width) solid var(--bs-border-color);
+	border-left: 0;
+	background: var(--bs-body-bg);
+	color: var(--bs-secondary-color);
+}
+.tombol-sandi:hover,
+.tombol-sandi:focus-visible {
+	color: var(--bs-body-color);
+	background: var(--bs-tertiary-bg);
+	border-color: var(--bs-border-color);
+}
+.tombol-sandi[aria-pressed="false"] .ikon-mata-tutup,
+.tombol-sandi[aria-pressed="true"] .ikon-mata {
+	display: none;
+}
+
+/* ---- Tables in cards: quiet one-line headers, roomier rows ---- */
+.card .table {
+	font-size: 0.9375rem;
+}
+.card .table > thead > tr > th {
+	--bs-table-bg: var(--bs-tertiary-bg);
+	color: var(--bs-secondary-color);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	vertical-align: middle;
+	padding-top: 0.75rem;
+	padding-bottom: 0.75rem;
+	border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+}
+.card .table > :not(caption) > * > * {
+	padding-left: 0.85rem;
+	padding-right: 0.85rem;
+}
+.card .table > tbody > tr > td {
+	padding-top: 0.85rem;
+	padding-bottom: 0.85rem;
+}
+.card .table > tbody > tr:last-child > td {
+	border-bottom: 0;
+}
+
+/* List tables (DataTables): the main column (.kolom-utama) gets room, dates and actions stay on one line. */
+.tabel-data > tbody > tr > td.kolom-utama {
+	min-width: 13rem;
+}
+.tabel-data > tbody > tr > td[data-order],
+.tabel-data > tbody > tr > td:last-child {
+	white-space: nowrap;
+}
+
+/* DataTables sort arrows: two small stacked triangles centred on the header line. */
+table.dataTable > thead > tr > th[class*="sorting"]:not(.sorting_disabled) {
+	padding-right: 1.75rem;
+}
+table.dataTable > thead > tr > th[class*="sorting"]:not(.sorting_disabled)::before,
+table.dataTable > thead > tr > th[class*="sorting"]:not(.sorting_disabled)::after {
+	right: 0.7rem;
+	bottom: auto;
+	font-size: 0.55rem;
+	line-height: 1;
+}
+table.dataTable > thead > tr > th[class*="sorting"]:not(.sorting_disabled)::before {
+	content: "\25B2";
+	top: calc(50% - 0.6rem);
+}
+table.dataTable > thead > tr > th[class*="sorting"]:not(.sorting_disabled)::after {
+	content: "\25BC";
+	top: calc(50% + 0.05rem);
+}
+table.dataTable > thead > tr > th.sorting_asc::before,
+table.dataTable > thead > tr > th.sorting_desc::after {
+	color: var(--bs-primary);
+}
+
+/* DataTables controls: space between the length menu, the table and the pager. */
+div.dataTables_wrapper > .row:first-child {
+	margin-bottom: 0.75rem;
+}
+div.dataTables_wrapper > .row:last-child {
+	margin-top: 0.75rem;
+	align-items: center;
+}
+div.dataTables_wrapper div.dataTables_info {
+	padding-top: 0;
+	color: var(--bs-secondary-color);
+	font-size: 0.875rem;
+}
