@@ -102,7 +102,8 @@ function sel_rekap(array $angka, string $tag = 'td'): string
     return $html;
 }
 
-$kepala_status = '<th class="text-end">Terkirim</th><th class="text-end">Tolak</th><th class="text-end">Terbit</th><th class="text-end">Total</th>';
+$kepala_status = '<th class="text-end kolom-angka">Terkirim</th><th class="text-end kolom-angka">Tolak</th>'
+    . '<th class="text-end kolom-angka">Terbit</th><th class="text-end kolom-angka">Total</th>';
 
 $judul_halaman = 'Rekapitulasi';
 $menu_aktif    = 'laporan';
@@ -180,13 +181,13 @@ require __DIR__ . '/../komponen/navigasi.php';
 					<div class="card h-100 cetak-utuh">
 						<div class="card-header"><h5 class="card-title mb-0">Rekap per Kategori</h5></div>
 						<div class="table-responsive">
-							<table class="table table-sm align-middle mb-0">
+							<table class="table table-sm align-middle mb-0 tabel-rekap">
 								<thead><tr><th>Kategori / subkategori</th><?= $kepala_status ?></tr></thead>
 								<tbody>
 <?php foreach ($tabel_kategori as $kategori): ?>
 									<tr class="baris-kelompok"><th><?= e($kategori['label']) ?></th><?= sel_rekap($kategori['jumlah'], 'th') ?></tr>
 <?php foreach ($kategori['baris'] as $sub => $angka): ?>
-									<tr><td class="ps-4"><?= e($sub) ?></td><?= sel_rekap($angka) ?></tr>
+									<tr class="baris-anak"><td><?= e($sub) ?></td><?= sel_rekap($angka) ?></tr>
 <?php endforeach; ?>
 <?php endforeach; ?>
 								</tbody>
@@ -199,7 +200,7 @@ require __DIR__ . '/../komponen/navigasi.php';
 					<div class="card h-100 cetak-utuh">
 						<div class="card-header"><h5 class="card-title mb-0">Rekap per Tingkat</h5></div>
 						<div class="table-responsive">
-							<table class="table table-sm align-middle mb-0">
+							<table class="table table-sm align-middle mb-0 tabel-rekap">
 								<thead><tr><th>Tingkat</th><?= $kepala_status ?></tr></thead>
 								<tbody>
 <?php foreach ($tabel_tingkat as $label => $angka): ?>
@@ -217,26 +218,20 @@ require __DIR__ . '/../komponen/navigasi.php';
 				<div class="card-header">
 					<h5 class="card-title mb-0">Rekap per Bulan Kegiatan</h5>
 				</div>
-				<div class="card-body">
-					<div class="row g-3 align-items-center">
-						<div class="col-xl-7">
-							<div class="grafik-batang" role="img" aria-label="Grafik jumlah pengajuan per bulan kegiatan; angkanya ada pada tabel di sebelahnya"
-								data-grafik="<?= e(data_grafik('Pengajuan', $grafik_bulan)) ?>"></div>
-						</div>
-						<div class="col-xl-5">
-							<div class="table-responsive">
-								<table class="table table-sm align-middle mb-0">
-									<thead><tr><th>Bulan</th><?= $kepala_status ?></tr></thead>
-									<tbody>
+				<div class="card-body pb-0">
+					<div class="grafik-batang" role="img" aria-label="Grafik jumlah pengajuan per bulan kegiatan; angkanya ada pada tabel di bawahnya"
+						data-grafik="<?= e(data_grafik('Pengajuan', $grafik_bulan)) ?>"></div>
+				</div>
+				<div class="table-responsive">
+					<table class="table table-sm align-middle mb-0 tabel-rekap">
+						<thead><tr><th>Bulan</th><?= $kepala_status ?></tr></thead>
+						<tbody>
 <?php foreach ($tabel_bulan as $bulan => $angka): ?>
-										<tr><td class="text-nowrap"><?= e(format_bulan($bulan)) ?></td><?= sel_rekap($angka) ?></tr>
+							<tr><td class="text-nowrap"><?= e(format_bulan($bulan)) ?></td><?= sel_rekap($angka) ?></tr>
 <?php endforeach; ?>
-									</tbody>
-									<tfoot><tr><th>Jumlah</th><?= sel_rekap($statistik, 'th') ?></tr></tfoot>
-								</table>
-							</div>
-						</div>
-					</div>
+						</tbody>
+						<tfoot><tr><th>Jumlah</th><?= sel_rekap($statistik, 'th') ?></tr></tfoot>
+					</table>
 				</div>
 			</div>
 
@@ -252,7 +247,7 @@ require __DIR__ . '/../komponen/navigasi.php';
 								<th>Mahasiswa</th>
 								<th>Kategori</th>
 								<th>Tingkat</th>
-								<th>Status</th>
+								<th class="text-center">Status</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -265,10 +260,10 @@ require __DIR__ . '/../komponen/navigasi.php';
 									<span class="d-none d-print-inline"><?= e($baris['judul']) ?></span>
 									<div class="small text-muted"><?= e($baris['capaian']) ?></div>
 								</td>
-								<td><?= e($baris['nama_lengkap']) ?><div class="small text-muted"><?= e($baris['nomor_identitas'] ?? '-') ?></div></td>
+								<td class="text-nowrap"><?= e($baris['nama_lengkap']) ?><div class="small text-muted"><?= e($baris['nomor_identitas'] ?? '-') ?></div></td>
 								<td><?= e(KATEGORI[$baris['kategori']]['label'] ?? $baris['kategori']) ?><div class="small text-muted"><?= e($baris['subkategori']) ?></div></td>
 								<td><?= e(TINGKAT[$baris['tingkat_kegiatan']] ?? $baris['tingkat_kegiatan']) ?></td>
-								<td><?= badge_status($baris['status']) ?></td>
+								<td class="text-center"><?= badge_status($baris['status']) ?></td>
 							</tr>
 <?php endforeach; ?>
 						</tbody>
