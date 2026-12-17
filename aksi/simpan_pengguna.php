@@ -64,7 +64,7 @@ function validasi_data_akun(string $peran, ?int $kecuali_id, ?string $surel_lama
     }
 
     if (!surel_valid($surel)) {
-        $galat[] = 'Format surel tidak valid.';
+        $galat[] = 'Format email tidak valid.';
     } elseif ($peran === 'mahasiswa' && $surel !== mb_strtolower((string) $surel_lama) && !surel_kampus($surel)) {
         $galat[] = galat_surel_kampus();
     }
@@ -78,7 +78,7 @@ function validasi_data_akun(string $peran, ?int $kecuali_id, ?string $surel_lama
         $cek->execute();
         foreach ($cek->get_result() as $baris) {
             if (mb_strtolower($baris['surel']) === $surel) {
-                $galat[] = 'Surel sudah dipakai akun lain.';
+                $galat[] = 'Email sudah dipakai akun lain.';
             }
             if ($nim !== '' && $baris['nomor_identitas'] !== null && strcasecmp($baris['nomor_identitas'], $nim) === 0) {
                 $galat[] = 'NIM/nomor identitas sudah dipakai akun lain.';
@@ -123,7 +123,7 @@ switch ($aksi) {
             if ($galat_db->getCode() !== 1062) {
                 throw $galat_db;
             }
-            gagal('Surel atau NIM/nomor identitas sudah dipakai akun lain.', $kembali);
+            gagal('Email atau NIM/nomor identitas sudah dipakai akun lain.', $kembali);
         }
 
         set_flash('success', 'Akun ' . PERAN[$peran] . ' "' . $data['nama'] . '" berhasil dibuat.');
@@ -150,7 +150,7 @@ switch ($aksi) {
             if ($galat_db->getCode() !== 1062) {
                 throw $galat_db;
             }
-            gagal('Surel atau NIM/nomor identitas sudah dipakai akun lain.', $kembali);
+            gagal('Email atau NIM/nomor identitas sudah dipakai akun lain.', $kembali);
         }
 
         set_flash('success', 'Data akun "' . $data['nama'] . '" berhasil disimpan.');

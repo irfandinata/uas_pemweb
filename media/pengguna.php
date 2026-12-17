@@ -100,7 +100,7 @@ require __DIR__ . '/../komponen/navigasi.php';
 							<div class="form-text">Wajib untuk mahasiswa, opsional untuk Tim Media.</div>
 						</div>
 						<div class="col-md-8">
-							<label class="form-label" for="surel">Surel <span class="text-danger">*</span></label>
+							<label class="form-label" for="surel">Email <span class="text-danger">*</span></label>
 							<input type="email" class="form-control" id="surel" name="surel" maxlength="150" required autocomplete="off" value="<?= e($lama['surel'] ?? '') ?>">
 							<div class="form-text">Mahasiswa wajib memakai email kampus (@<?= e(DOMAIN_SUREL_MAHASISWA) ?>).</div>
 						</div>
@@ -146,7 +146,7 @@ require __DIR__ . '/../komponen/navigasi.php';
 										value="<?= e($lama['nomor_identitas'] ?? ($akun['nomor_identitas'] ?? '')) ?>"<?= $akun['peran'] === 'mahasiswa' ? ' required' : '' ?>>
 								</div>
 								<div class="col-md-7">
-									<label class="form-label" for="surel">Surel <span class="text-danger">*</span></label>
+									<label class="form-label" for="surel">Email <span class="text-danger">*</span></label>
 									<input type="email" class="form-control" id="surel" name="surel" maxlength="150" required autocomplete="off" value="<?= e($lama['surel'] ?? $akun['surel']) ?>">
 <?php if ($akun['peran'] === 'mahasiswa'): ?>
 									<div class="form-text">Email baru harus email kampus (@<?= e(DOMAIN_SUREL_MAHASISWA) ?>).</div>
@@ -222,7 +222,7 @@ require __DIR__ . '/../komponen/navigasi.php';
 					<form method="get" class="row g-2 align-items-end mb-3">
 						<div class="col-lg-6 col-md-12">
 							<label class="form-label small text-muted" for="q">Cari</label>
-							<input type="search" class="form-control" id="q" name="q" value="<?= e($filter['q']) ?>" placeholder="Nama, surel, NIM…">
+							<input type="search" class="form-control" id="q" name="q" value="<?= e($filter['q']) ?>" placeholder="Nama, email, NIM…">
 						</div>
 						<div class="col-lg-3 col-md-6">
 							<label class="form-label small text-muted" for="filter_peran">Peran</label>
@@ -250,7 +250,7 @@ require __DIR__ . '/../komponen/navigasi.php';
 								<tr>
 									<th>Nama</th>
 									<th>NIM / identitas</th>
-									<th>Surel</th>
+									<th>Email</th>
 									<th>Peran</th>
 									<th>Aktivitas</th>
 									<th>Terdaftar</th>
