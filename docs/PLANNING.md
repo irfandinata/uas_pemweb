@@ -104,7 +104,7 @@ theme. RAMS-specific styling goes in `aset/css/gaya.css`, behaviour in `aset/js/
 Follows spec §11, with the project root as `rams/`. Additions marked **(+)**.
 
 ```
-index.php                      redirect by role / to masuk.php
+index.php                      public landing page (layout 'publik')
 masuk.php  daftar.php  keluar.php
 autentikasi.php                login handler
 proses_daftar.php              registration handler
@@ -215,6 +215,7 @@ Single PHP array in `fungsi.php`, emitted to JS as JSON so form and server canno
 | 9 | Media: users page (list + search/role filter, add media or mahasiswa account, edit name/identity/e-mail, set password with own-password confirmation, delete accounts without data) | `feat(pengguna): …` | done |
 | 10 | Media dashboard (counts, submissions per month, per level, waiting queue) + `laporan.php` (filters: activity period, kategori, tingkat, status; recap by kategori/subkategori, tingkat, month × status; list; printable) | `feat(laporan): …` | done |
 | 12 | Hardening: security headers + CSP, production error handling, login throttling, seed-password warning, CSV export, go-live guide (README) | `feat(core)`, `feat(auth)`, `feat(laporan)` | done (102 HTTP checks) |
+| 14 | Public landing page at `index.php` (layout `'publik'` in `kepala.php` / `kaki.php`): hero with a recap of published achievements, three-step timeline, gallery (filter panel with counts + list), sign-up band; only status terbit, name but no NIM/e-mail | `feat(ui)`, `feat(auth)` | done |
 | 13 | Media: correct a recorded publication link ("Ubah" per link on the detail page opens a dialog; `aksi/ubah_publikasi.php`) | `feat(pengajuan)`, `feat(publikasi)`, `feat(verifikasi)` | done |
 | 11 | Full test pass (checklist below, 85 automated HTTP checks + browser), docs, login illustration, private internal files | `fix(core)`, `style(ui)`, `docs: …` | done |
 

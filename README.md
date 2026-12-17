@@ -37,6 +37,11 @@ Bootstrap 5 template.
 
 ## Features
 
+- **Public landing page** (`index.php`, no login): a recap of published achievements, how RAMS
+  works (three-step timeline) and a gallery of published achievements with a filter panel
+  (keyword, category, achievement type, level; each option shows its count). Only the student's
+  name and the publication link are shown, never the NIM or e-mail. Sign-up / login buttons, or a
+  dashboard button when signed in.
 - **Mahasiswa**: register (NIM and a campus e-mail @student.undiksha.ac.id required), dashboard with own counts and latest submissions,
   add / list / search / view submissions, edit or delete while still unreviewed, fix and resubmit
   rejected ones, see publication links, profile (name, e-mail, password).
