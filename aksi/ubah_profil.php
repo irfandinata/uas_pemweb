@@ -59,6 +59,8 @@ if ($nama === '') {
 $surel_berubah = $surel !== mb_strtolower($akun['surel']);
 if (!surel_valid($surel)) {
     $galat[] = 'Format surel tidak valid.';
+} elseif ($surel_berubah && $pengguna['peran'] === 'mahasiswa' && !surel_kampus($surel)) {
+    $galat[] = galat_surel_kampus();
 } elseif ($surel_berubah) {
     if (!password_verify($sandi_sekarang, $akun['kata_sandi'])) {
         $galat[] = 'Masukkan kata sandi saat ini untuk mengubah surel.';
