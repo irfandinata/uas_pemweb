@@ -21,19 +21,7 @@ $tautan  = input('tautan_publikasi');
 $waktu   = input('diterbitkan_pada');
 $catatan = input('catatan_terbit');
 
-$galat = [];
-if (!isset(MEDIA_PUBLIKASI[$media])) {
-    $galat[] = 'Pilih media publikasi yang tersedia.';
-}
-if (!url_valid($tautan)) {
-    $galat[] = 'URL publikasi harus berupa URL lengkap yang diawali http:// atau https:// (maks. 500 karakter).';
-}
-$waktu_terbit = DateTime::createFromFormat('!Y-m-d\TH:i', $waktu);
-if ($waktu_terbit === false || $waktu_terbit->format('Y-m-d\TH:i') !== $waktu) {
-    $galat[] = 'Tanggal publikasi tidak valid.';
-} elseif ($waktu_terbit > new DateTime('+5 minutes')) {
-    $galat[] = 'Tanggal publikasi tidak boleh di masa depan. Catat tautan setelah konten benar-benar terbit.';
-}
+[$galat, $waktu_terbit] = periksa_isian_publikasi($media, $tautan, $waktu);
 if (!panjang_maks($catatan, 2000)) {
     $galat[] = 'Catatan maksimal 2000 karakter.';
 }

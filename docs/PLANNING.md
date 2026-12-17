@@ -94,7 +94,8 @@ konfigurasi/aplikasi.php (+)   bootstrap: session, base url, url()/aset()/e(), f
 konfigurasi/basis_data.php     db(): shared mysqli connection, exceptions on error
 konfigurasi/basis_data.lokal.contoh.php (+)  template for gitignored local credentials
 konfigurasi/fungsi.php (+)     helpers: csrf, input, validators, reference lists, labels, session
-konfigurasi/pengajuan.php (+)  validasi_pengajuan(), hak_mahasiswa(), ambil_pengajuan_milik(), ambil_pengajuan(), riwayat/publikasi queries
+konfigurasi/pengajuan.php (+)  validasi_pengajuan(), hak_mahasiswa(), ambil_pengajuan_milik(), ambil_pengajuan(), riwayat/publikasi queries,
+                               periksa_isian_publikasi() (shared publication-link checks)
 konfigurasi/laporan.php (+)    recap filters and aggregates (by kategori, tingkat, month × status), chart data
 konfigurasi/batas_percobaan.php (+)  login throttling
 pemeriksaan/cek_autentikasi.php  pemeriksaan/cek_media.php
@@ -102,7 +103,7 @@ pemeriksaan/cek_mahasiswa.php (+)   (guards also enforce a 20-minute idle timeou
 mahasiswa/ dasbor, pengajuan, tambah_pengajuan, ubah_pengajuan, detail_pengajuan, profil (+)
 media/     dasbor, pengajuan, detail_pengajuan, publikasi, pengguna, laporan, ekspor_laporan (+ CSV)
 aksi/      simpan_pengajuan, ubah_pengajuan, hapus_pengajuan, tolak_pengajuan, simpan_publikasi,
-           ubah_profil (+), simpan_pengguna (+)
+           ubah_publikasi (+ correct a link), ubah_profil (+), simpan_pengguna (+)
 komponen/  kepala, navigasi, kaki, pesan (+ flash), ikon (+ inline SVG), kartu_statistik (+), form_publikasi (+),
            form_pengajuan (+ shared add/edit form), rincian_pengajuan (+ shared detail view)
 aset/css/gaya.css  aset/js/skrip.js  aset/vendor/bvite/ (+)
@@ -136,6 +137,7 @@ Status transitions (server-side whitelist):
 | Reject | `terkirim` | `tolak` | `pengajuan.status` + `riwayat_verifikasi(tolak, catatan)` |
 | Publish | `terkirim` | `terbit` | `pengajuan.status` + `riwayat_verifikasi(terbit)` + `publikasi` |
 | Add link | `terbit` | `terbit` | `publikasi` only |
+| Edit link (media, URL, date; same checks as publish, no duplicate URL) | `terbit` | `terbit` | that `publikasi` row only (publisher and riwayat unchanged) |
 
 ## 6. Categories (fixed in form, validated in PHP)
 
@@ -195,6 +197,7 @@ Single PHP array in `fungsi.php`, emitted to JS as JSON so form and server canno
 | 9 | Media: users page (list + search/role filter, add media or mahasiswa account, edit name/identity/e-mail, set password with own-password confirmation, delete accounts without data) | `feat(pengguna): …` | done |
 | 10 | Media dashboard (counts, submissions per month, per level, waiting queue) + `laporan.php` (filters: activity period, kategori, tingkat, status; recap by kategori/subkategori, tingkat, month × status; list; printable) | `feat(laporan): …` | done |
 | 12 | Hardening: security headers + CSP, production error handling, login throttling, seed-password warning, CSV export, go-live guide (README) | `feat(core)`, `feat(auth)`, `feat(laporan)` | done (102 HTTP checks) |
+| 13 | Media: correct a recorded publication link ("Ubah" per link on the detail page opens a dialog; `aksi/ubah_publikasi.php`) | `feat(pengajuan)`, `feat(publikasi)`, `feat(verifikasi)` | done |
 | 11 | Full test pass (checklist below, 85 automated HTTP checks + browser), docs, login illustration, private internal files | `fix(core)`, `style(ui)`, `docs: …` | done |
 
 ## 9. Test checklist
@@ -214,6 +217,9 @@ ownership of edit/delete, session cookie flags, and that internal files answer 4
 - Reject with empty reason → refused; with reason → `tolak` + riwayat row.
 - Resubmit `tolak` → `terkirim`, old riwayat still visible in detail.
 - Publish with invalid URL → refused; valid → `terbit` + riwayat + publikasi; add 2nd link.
+- Edit a link: invalid URL / future date / date before the activity / another link's URL / link of
+  another submission / non-`terbit` submission / mahasiswa / no CSRF → refused; valid → that row
+  only, status and riwayat unchanged; no change → info message.
 - Mahasiswa edit/delete on `terbit` → refused.
 - Dashboard counts match the table for both roles; report filters by period.
 

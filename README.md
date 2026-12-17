@@ -42,7 +42,7 @@ Bootstrap 5 template.
   rejected ones, see publication links, profile (name, e-mail, password).
 - **Tim Media**: dashboard with counts, charts and the waiting queue; all submissions with filters
   (category, level, activity date, status, text); review page to reject with a reason or publish
-  with one or more links; publication list; user management; printable recap by category,
+  with one or more links, and correct a recorded link (media, URL, date); publication list; user management; printable recap by category,
   level and month.
 
 ## Security
