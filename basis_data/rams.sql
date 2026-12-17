@@ -4,13 +4,13 @@
 -- Re-importing this file DROPS and recreates the four tables (all data is lost).
 --
 -- Test accounts (local testing only):
---   Tim Media : media@rams.test  / Media#2026
---   Mahasiswa : andi@rams.test   / Mahasiswa#2026
---   Mahasiswa : siti@rams.test   / Mahasiswa#2026
+--   Tim Media : media@undiksha.ac.id  / Media#2026
+--   Mahasiswa : irfan@undiksha.ac.id  / Mahasiswa#2026
+--   Mahasiswa : dibya@undiksha.ac.id   / Mahasiswa#2026
 
-CREATE DATABASE IF NOT EXISTS rams CHARACTER SET utf8mb4
+CREATE DATABASE IF NOT EXISTS rams_5_b_sgr CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
-USE rams;
+USE rams_5_b_sgr;
 
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS publikasi;
@@ -82,11 +82,11 @@ CREATE TABLE publikasi (
 -- ---------------------------------------------------------------------------
 
 INSERT INTO pengguna (id_pengguna, nama_lengkap, nomor_identitas, surel, kata_sandi, peran, dibuat_pada) VALUES
-(1, 'Tim Media Prodi SI', NULL, 'media@rams.test',
+(1, 'Tim Media Prodi SI', NULL, 'media@undiksha.ac.id',
  '$2y$10$M9YKyg0RUlrGv2D.KmvMD.nPjeWZH8jM45t9gIvsUP4JnVUU4JX4u', 'media', '2026-09-01 08:00:00'),
-(2, 'Andi Pratama', '2301010001', 'andi@rams.test',
+(2, 'Irfandinata', '2515091020', 'irfan@undiksha.ac.id',
  '$2y$10$UKKO1T9nsVj/2bCQWqNZCurRzPCCN69kPC1bdmOcHbLj5SlWi1M2y', 'mahasiswa', '2026-09-02 09:15:00'),
-(3, 'Siti Rahmawati', '2301010002', 'siti@rams.test',
+(3, 'Dibya', '2515091071', 'dibya@undiksha.ac.id',
  '$2y$10$UKKO1T9nsVj/2bCQWqNZCurRzPCCN69kPC1bdmOcHbLj5SlWi1M2y', 'mahasiswa', '2026-09-03 10:30:00');
 
 -- 1: terkirim, no decision yet      -> student may still edit / delete
