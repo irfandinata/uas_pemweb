@@ -4,7 +4,8 @@
  *
  * Variables a page may set before including:
  *   $judul_halaman  string  Title shown in the browser tab.
- *   $tata_letak     string  'aplikasi' (default, dashboard grid) or 'auth' (sign-in / sign-up).
+ *   $tata_letak     string  'aplikasi' (default, dashboard grid), 'auth' (sign-in / sign-up) or
+ *                           'publik' (the public landing page; the page renders its own header).
  *   $css_tambahan   array   Extra vendor styles: 'datatables', 'sweetalert2'.
  */
 
@@ -14,7 +15,7 @@ require_once __DIR__ . '/../konfigurasi/aplikasi.php';
 require_once __DIR__ . '/ikon.php';
 
 $judul_halaman = $judul_halaman ?? NAMA_APLIKASI;
-$tata_letak    = ($tata_letak ?? 'aplikasi') === 'auth' ? 'auth' : 'aplikasi';
+$tata_letak    = in_array($tata_letak ?? '', ['auth', 'publik'], true) ? $tata_letak : 'aplikasi';
 $css_tambahan  = $css_tambahan ?? [];
 
 const CSS_VENDOR = [
@@ -22,7 +23,9 @@ const CSS_VENDOR = [
     'sweetalert2' => 'vendor/bvite/css/sweetalert2.min.css',
 ];
 
-$kelas_body = 'layout-border svgstroke-a layout-default rightbar-hide' . ($tata_letak === 'auth' ? ' auth' : '');
+$kelas_body = $tata_letak === 'publik'
+    ? 'publik'
+    : 'layout-border svgstroke-a layout-default rightbar-hide' . ($tata_letak === 'auth' ? ' auth' : '');
 ?>
 <!doctype html>
 <html lang="id">
@@ -49,7 +52,10 @@ $kelas_body = 'layout-border svgstroke-a layout-default rightbar-hide' . ($tata_
 
 <body data-bvite="theme-CeruleanBlue" class="<?= e($kelas_body) ?>">
 
-	<main class="container-fluid px-0<?= $tata_letak === 'auth' ? ' halaman-masuk' : '' ?>">
+	<main class="container-fluid px-0<?= ['auth' => ' halaman-masuk', 'publik' => ' halaman-publik'][$tata_letak] ?? '' ?>">
+<?php if ($tata_letak === 'publik'): ?>
+		<div class="isi-publik">
+<?php endif; ?>
 <?php if ($tata_letak === 'auth'): ?>
 
 		<div class="kartu-masuk">

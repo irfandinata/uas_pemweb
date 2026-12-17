@@ -23,7 +23,7 @@ const JS_VENDOR = [
 		</div>
 
 		<!-- start: page footer -->
-		<footer class="<?= ($tata_letak ?? 'aplikasi') === 'auth' ? 'justify-content-center text-center' : 'px-md-4 px-2' ?>">
+		<footer class="<?= in_array($tata_letak ?? 'aplikasi', ['auth', 'publik'], true) ? 'justify-content-center text-center' : 'px-md-4 px-2' ?>">
 			<p class="mb-0 text-muted">&copy; <?= date('Y') ?> <?= e(NAMA_APLIKASI) ?> &middot; Program Studi Sistem Informasi</p>
 		</footer>
 

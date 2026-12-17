@@ -640,3 +640,318 @@ div.dataTables_wrapper div.dataTables_info {
 .auth .input-group > .form-floating {
 	flex: 1 1 auto;
 }
+
+/* ---- Public landing page (index.php, $tata_letak = 'publik'). Same identity as the app:
+   charcoal header and call-to-action band with amber accents from the Sistem Informasi logo,
+   teal for links and buttons, template cards for the content. ---- */
+main.halaman-publik {
+	display: block;
+	min-height: 100vh;
+}
+main.halaman-publik > footer {
+	margin: 0;
+	padding: 1.25rem 1rem;
+	border-top: 1px solid var(--bs-border-color);
+	background: var(--body-color);
+}
+.isi-publik {
+	scroll-padding-top: 5rem;
+}
+html:has(body.publik) {
+	scroll-behavior: smooth;
+	scroll-padding-top: 5.5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+	html:has(body.publik) {
+		scroll-behavior: auto;
+	}
+}
+
+/* Header */
+.kepala-publik {
+	position: sticky;
+	top: 0;
+	z-index: 1020;
+	padding: 0.75rem 0;
+	background: var(--arang);
+	border-bottom: 3px solid var(--amber);
+	color: #ececec;
+}
+.merek-publik {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	color: #ececec;
+	text-decoration: none;
+}
+.merek-publik:hover,
+.merek-publik:focus {
+	color: #ececec;
+}
+.merek-publik .nama {
+	display: block;
+	font-size: 1.35rem;
+	font-weight: 700;
+	line-height: 1.1;
+	color: var(--amber);
+}
+.merek-publik .sebutan {
+	font-size: 0.75rem;
+	color: #c4c4c4;
+}
+.tautan-publik {
+	gap: 1.5rem;
+}
+.tautan-publik a {
+	color: #ececec;
+	font-weight: 500;
+}
+.tautan-publik a:hover,
+.tautan-publik a:focus-visible {
+	color: var(--amber);
+}
+.kepala-publik .tombol-tema {
+	color: #ececec;
+}
+.kepala-publik .btn {
+	white-space: nowrap;
+}
+@media (max-width: 575.98px) {
+	.kepala-publik .btn:not(.tombol-tema) {
+		padding: 0.3rem 0.65rem;
+		font-size: 0.875rem;
+	}
+}
+
+/* Buttons on the charcoal bands */
+.btn.btn-amber {
+	background: var(--amber);
+	border-color: var(--amber);
+	color: #242424;
+	font-weight: 600;
+}
+.btn.btn-amber:hover,
+.btn.btn-amber:focus-visible {
+	background: #ffc53d;
+	border-color: #ffc53d;
+	color: #242424;
+}
+.btn.btn-garis-terang {
+	border: 1px solid #ececec;
+	color: #ececec;
+	background: transparent;
+}
+.btn.btn-garis-terang:hover,
+.btn.btn-garis-terang:focus-visible {
+	background: #ececec;
+	color: #242424;
+}
+
+/* Hero: message left, charcoal recap panel right */
+.hero-publik {
+	padding: 4rem 0 3.5rem;
+	background: linear-gradient(135deg, #e6f4f0 0%, #f5f9f8 55%, #ecf3f1 100%);
+}
+[data-bs-theme="dark"] .hero-publik {
+	background: linear-gradient(135deg, #10241f 0%, #17161a 60%);
+}
+.judul-hero {
+	font-size: clamp(1.9rem, 4vw, 2.8rem);
+	font-weight: 700;
+	line-height: 1.18;
+	margin-bottom: 1rem;
+}
+.panel-rekap {
+	padding: 1.75rem;
+	border-radius: 1rem;
+	border-left: 4px solid var(--amber);
+	background: linear-gradient(160deg, #2e2e2e 0%, #161616 100%);
+	color: #ececec;
+}
+.judul-rekap {
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #c4c4c4;
+}
+.angka-rekap {
+	font-size: 3.5rem;
+	font-weight: 700;
+	line-height: 1.1;
+	margin-bottom: 0.75rem;
+	color: var(--amber);
+}
+/* Share of akademik (teal) against nonakademik (amber), with a 2px gap between the parts */
+.bagi-kategori {
+	display: flex;
+	height: 10px;
+	border-radius: 5px;
+	background: var(--amber);
+	overflow: hidden;
+}
+.bagi-kategori span {
+	display: block;
+	background: #2dd4aa;
+	border-right: 2px solid #1f1f1f;
+}
+.titik {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	margin-right: 0.4rem;
+	border-radius: 50%;
+}
+.titik-akademik {
+	background: #2dd4aa;
+}
+.titik-nonakademik {
+	background: var(--amber);
+}
+.rincian-rekap {
+	border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+.rincian-rekap dt {
+	font-size: 0.8rem;
+	font-weight: 400;
+	color: #c4c4c4;
+}
+.rincian-rekap dd {
+	margin: 0;
+	font-size: 1.15rem;
+	font-weight: 600;
+}
+
+/* Sections */
+.bagian-publik {
+	padding: 3.5rem 0;
+}
+.bagian-selang {
+	background: var(--bs-body-bg);
+}
+.judul-bagian {
+	font-size: 1.6rem;
+	font-weight: 700;
+	margin-bottom: 0.35rem;
+}
+
+/* How it works: a horizontal timeline (vertical on small screens) */
+.garis-waktu {
+	position: relative;
+	display: grid;
+	gap: 1.75rem;
+}
+.garis-waktu li {
+	position: relative;
+	padding-left: 3.75rem;
+}
+.garis-waktu::before {
+	content: "";
+	position: absolute;
+	top: 22px;
+	bottom: 22px;
+	left: 21px;
+	border-left: 2px solid rgba(var(--primary-rgb), 0.3);
+}
+.penanda-waktu {
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	border: 3px solid var(--amber);
+	background: var(--bs-body-bg);
+	color: var(--menu-teks, var(--primary-color));
+}
+@media (min-width: 768px) {
+	.garis-waktu {
+		grid-template-columns: repeat(3, 1fr);
+		gap: 2rem;
+	}
+	.garis-waktu::before {
+		top: 21px;
+		bottom: auto;
+		left: 22px;
+		right: calc((100% - 4rem) / 3 - 22px);
+		border-left: 0;
+		border-top: 2px solid rgba(var(--primary-rgb), 0.3);
+	}
+	.garis-waktu li {
+		padding: 3.75rem 0 0;
+	}
+}
+
+/* Gallery: filter panel and list rows */
+@media (min-width: 992px) {
+	.panel-saring {
+		position: sticky;
+		top: 5.5rem;
+	}
+}
+.item-galeri {
+	display: grid;
+	grid-template-columns: 64px 1fr auto;
+	gap: 1rem;
+	align-items: center;
+	padding: 1rem 1.25rem;
+}
+.item-galeri + .item-galeri {
+	border-top: 1px solid var(--bs-border-color);
+}
+.tanggal-galeri {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 0.4rem 0;
+	border-radius: 0.5rem;
+	background: rgba(var(--primary-rgb), 0.1);
+	line-height: 1.1;
+}
+.tanggal-galeri .hari {
+	font-size: 1.4rem;
+	font-weight: 700;
+	color: var(--menu-teks, var(--primary-color));
+}
+.tanggal-galeri .bulan {
+	font-size: 0.7rem;
+	color: var(--bs-body-color);
+}
+.isi-galeri {
+	min-width: 0;
+}
+@media (max-width: 575.98px) {
+	.item-galeri {
+		grid-template-columns: 56px 1fr;
+		align-items: start;
+	}
+	.tombol-galeri {
+		grid-column: 2;
+		justify-self: start;
+	}
+}
+.label-kategori {
+	font-weight: 600;
+}
+.label-akademik {
+	background: rgba(var(--primary-rgb), 0.12);
+	color: var(--menu-teks, var(--primary-color));
+}
+.label-nonakademik {
+	background: rgba(247, 176, 18, 0.18);
+	color: #7a4f00;
+}
+[data-bs-theme="dark"] .label-nonakademik {
+	color: var(--amber);
+}
+
+/* Sign-up band */
+.ajakan-publik {
+	padding: 2.5rem 0;
+	background: var(--arang);
+	border-top: 3px solid var(--amber);
+	color: #ececec;
+}
