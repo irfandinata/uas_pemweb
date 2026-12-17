@@ -46,10 +46,10 @@ if ($galat === []) {
     $cek->execute();
     foreach ($cek->get_result() as $baris) {
         if (mb_strtolower($baris['surel']) === $surel) {
-            $galat[] = 'Surel sudah terdaftar.';
+            $galat[] = 'Surel sudah terdaftar. Gunakan surel lain, atau masuk dengan akun tersebut.';
         }
         if ($baris['nomor_identitas'] !== null && strcasecmp($baris['nomor_identitas'], $nim) === 0) {
-            $galat[] = 'NIM sudah terdaftar.';
+            $galat[] = 'NIM sudah terdaftar. Satu NIM hanya dapat memiliki satu akun.';
         }
     }
 }
