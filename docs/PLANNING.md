@@ -127,6 +127,7 @@ docs/PLANNING.md  README.md
 | # | Rule | Enforcement |
 |---|---|---|
 | 1 | Public registration = `mahasiswa` only; NIM required | `proses_daftar.php` hardcodes `peran='mahasiswa'`, validates NIM, unique `surel`/`nomor_identitas` |
+| — | Mahasiswa e-mail = campus domain (project decision, not in the spec) | `surel_kampus()` / `DOMAIN_SUREL_MAHASISWA` (`student.undiksha.ac.id`) checked whenever a mahasiswa e-mail is set or changed: `proses_daftar.php`, `aksi/ubah_profil.php`, `aksi/simpan_pengguna.php`; unchanged existing addresses (sample `@rams.test`) stay valid; Tim Media e-mails are free |
 | 2 | New submission = `terkirim` | `simpan_pengajuan.php` (and DB default) |
 | 3 | Mahasiswa sees/edits only own data | every query filters `id_pengguna = $_SESSION` |
 | 4 | Edit/delete `terkirim` only if no `riwayat_verifikasi`; `tolak` can be fixed & resubmitted | `ubah_pengajuan.php` / `hapus_pengajuan.php` re-check status **and** riwayat count inside a transaction (`SELECT … FOR UPDATE`) |

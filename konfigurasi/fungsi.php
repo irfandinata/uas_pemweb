@@ -72,6 +72,13 @@ const NAMA_BULAN = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
  */
 const KATA_SANDI_CONTOH = ['Media#2026', 'Mahasiswa#2026'];
 
+/**
+ * Mahasiswa accounts use the campus e-mail domain. Checked whenever a mahasiswa e-mail is set or
+ * changed (sign-up, profile, users page); existing addresses (e.g. the sample @rams.test accounts)
+ * stay valid until they are changed.
+ */
+const DOMAIN_SUREL_MAHASISWA = 'student.undiksha.ac.id';
+
 /** Log a user out after this many seconds without a request (20 minutes). */
 const BATAS_DIAM_SESI = 1200;
 
@@ -206,6 +213,18 @@ function nim_valid(string $nim): bool
 function surel_valid(string $surel): bool
 {
     return $surel !== '' && panjang_maks($surel, 150) && filter_var($surel, FILTER_VALIDATE_EMAIL) !== false;
+}
+
+/** The e-mail ends with the campus domain for mahasiswa (DOMAIN_SUREL_MAHASISWA). */
+function surel_kampus(string $surel): bool
+{
+    return str_ends_with(mb_strtolower($surel), '@' . DOMAIN_SUREL_MAHASISWA);
+}
+
+/** Error shown when a mahasiswa e-mail is not a campus address. */
+function galat_surel_kampus(): string
+{
+    return 'Gunakan email kampus yang berakhiran @' . DOMAIN_SUREL_MAHASISWA . '.';
 }
 
 /** The subcategory belongs to the category (spec §4, rule 10). */
