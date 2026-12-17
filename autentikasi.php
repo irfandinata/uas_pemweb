@@ -16,7 +16,7 @@ $kata_sandi = is_string($_POST['kata_sandi'] ?? null) ? $_POST['kata_sandi'] : '
 
 if ($surel === '' || $kata_sandi === '') {
     simpan_input_lama(['kata_sandi']);
-    set_flash('danger', 'Surel dan kata sandi wajib diisi.');
+    set_flash('danger', 'Username dan kata sandi wajib diisi.');
     alihkan('masuk.php');
 }
 
@@ -41,7 +41,7 @@ $cocok  = password_verify($kata_sandi, $hash);
 if ($akun === null || !$cocok) {
     catat_gagal_masuk($surel);
     simpan_input_lama(['kata_sandi']);
-    set_flash('danger', 'Surel atau kata sandi salah.');
+    set_flash('danger', 'Username atau kata sandi salah.');
     alihkan('masuk.php');
 }
 
