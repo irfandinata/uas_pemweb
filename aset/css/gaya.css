@@ -171,6 +171,19 @@ body.auth main.halaman-masuk {
 	color: rgba(255, 255, 255, 0.8);
 }
 
+/* ---- Solid lines instead of the template's dashed ones: messages (.alert), card footers and
+   the keyboard focus outline of form fields ---- */
+.alert {
+	border-style: solid;
+}
+.card .card-footer {
+	border-top-style: solid;
+}
+.form-control:focus-visible,
+.form-select:focus-visible {
+	outline-style: solid;
+}
+
 /* ---- Active sidebar item (the template only styles :hover / :active) ---- */
 .menu-list > li > a.active {
 	background: rgba(var(--accent-rgb), 0.2);
