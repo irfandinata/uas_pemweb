@@ -383,6 +383,11 @@ div.dataTables_wrapper div.dataTables_info {
 	color: var(--bs-secondary-color);
 	opacity: 0.7;
 }
+/* Floating labels: the label is the visible text; the placeholder only has to exist for
+   Bootstrap's :placeholder-shown check. Shown, it printed under the label and looked blurred. */
+.auth .form-floating > .form-control::placeholder {
+	color: transparent;
+}
 .auth .form-control:hover,
 .auth .input-group:hover .form-control,
 .auth .input-group:hover > .tombol-sandi {
