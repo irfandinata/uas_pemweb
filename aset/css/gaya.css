@@ -112,6 +112,33 @@ body.auth main.halaman-masuk {
 	margin-top: 0;
 	font-size: 0.875rem;
 }
+/* Messages on the auth pages: a tinted box with a 1px border in the same hue, bold text and no
+   close button. Text on tint is at least 4.5:1 in both themes. */
+.halaman-masuk .alert {
+	--pesan-teks: #1d5bbf;
+	--pesan-latar: #eaf1fc;
+	--pesan-garis: #6c9be0;
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--pesan-garis);
+	border-radius: 0.5rem;
+	background: var(--pesan-latar);
+	color: var(--pesan-teks);
+	font-weight: 600;
+}
+.halaman-masuk .alert-danger  { --pesan-teks: #c8164a; --pesan-latar: #fdeef3; --pesan-garis: #f0477a; }
+.halaman-masuk .alert-success { --pesan-teks: #1f7a45; --pesan-latar: #eaf7ef; --pesan-garis: #5cb985; }
+.halaman-masuk .alert-warning { --pesan-teks: #8a5a00; --pesan-latar: #fdf4e3; --pesan-garis: #e0a83a; }
+[data-bs-theme="dark"] .halaman-masuk .alert         { --pesan-teks: #9cc0f0; --pesan-latar: #1c2a40; --pesan-garis: #3f6db3; }
+[data-bs-theme="dark"] .halaman-masuk .alert-danger  { --pesan-teks: #ff8fb0; --pesan-latar: #3a1c26; --pesan-garis: #b8355c; }
+[data-bs-theme="dark"] .halaman-masuk .alert-success { --pesan-teks: #8fd6a8; --pesan-latar: #1c3326; --pesan-garis: #3f8a5c; }
+[data-bs-theme="dark"] .halaman-masuk .alert-warning { --pesan-teks: #f2c46b; --pesan-latar: #3a2f1a; --pesan-garis: #a77a25; }
+.halaman-masuk .alert .btn-close {
+	display: none;
+}
+.halaman-masuk .alert ul {
+	padding-left: 1.1rem;
+}
+
 /* Steps in the blue panel */
 .langkah-auth {
 	width: 100%;
