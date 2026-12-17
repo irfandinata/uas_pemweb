@@ -14,15 +14,17 @@ Bootstrap 5 template.
 
 ## Setup
 
-1. Import the schema and seed data:
+1. Import the schema and seed data (this creates the database `rams_5_b_sgr`):
 
    ```
    mysql -u root -p < basis_data/rams.sql
    ```
 
-2. The app connects as `root` without a password on `127.0.0.1:3306` (Laragon/XAMPP default).
-   If your MySQL differs, copy `konfigurasi/basis_data.lokal.contoh.php` to
-   `konfigurasi/basis_data.lokal.php` and change the values there (that file is not committed).
+2. Copy `konfigurasi/basis_data.lokal.contoh.php` to `konfigurasi/basis_data.lokal.php` (that
+   file is not committed). It already sets `'nama' => 'rams_5_b_sgr'`; this is required, because
+   without it the app looks for a database named `rams` and fails to connect. Change the other
+   values if your MySQL is not `root` without a password on `127.0.0.1:3306` (Laragon/XAMPP
+   default).
 3. Start the app from the project root:
 
    ```
@@ -82,7 +84,7 @@ Also built in:
 
    ```sql
    CREATE USER 'rams'@'localhost' IDENTIFIED BY '<a long random password>';
-   GRANT SELECT, INSERT, UPDATE, DELETE ON rams.* TO 'rams'@'localhost';
+   GRANT SELECT, INSERT, UPDATE, DELETE ON rams_5_b_sgr.* TO 'rams'@'localhost';
    ```
 
    Put `'pengguna' => 'rams'` and its password in `konfigurasi/basis_data.lokal.php`.
