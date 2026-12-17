@@ -39,8 +39,8 @@ require __DIR__ . '/komponen/kepala.php';
 					<li class="col-md-6">
 						<div class="form-floating">
 							<input type="email" class="form-control" id="surel" name="surel"
-								value="<?= e($lama['surel'] ?? '') ?>" maxlength="150" autocomplete="email" placeholder="Surel" required>
-							<label for="surel">Surel</label>
+								value="<?= e($lama['surel'] ?? '') ?>" maxlength="150" autocomplete="email" placeholder="Email" required>
+							<label for="surel">Email</label>
 						</div>
 						<div class="form-text">Email kampus: nama@<?= e(DOMAIN_SUREL_MAHASISWA) ?></div>
 					</li>

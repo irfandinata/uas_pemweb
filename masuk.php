@@ -24,9 +24,9 @@ require __DIR__ . '/komponen/kepala.php';
 					</li>
 					<li class="col-12">
 						<div class="form-floating">
-							<input type="email" class="form-control" id="surel" name="surel" placeholder="Username"
+							<input type="email" class="form-control" id="surel" name="surel" placeholder="Email"
 								value="<?= e($lama['surel'] ?? '') ?>" maxlength="150" autocomplete="username" required autofocus>
-							<label for="surel">Username</label>
+							<label for="surel">Email</label>
 						</div>
 					</li>
 					<li class="col-12">

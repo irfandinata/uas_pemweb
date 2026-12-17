@@ -31,9 +31,9 @@ if ($nim === '') {
 }
 
 if ($surel === '') {
-    $galat[] = 'Surel wajib diisi.';
+    $galat[] = 'Email wajib diisi.';
 } elseif (!surel_valid($surel)) {
-    $galat[] = 'Format surel tidak valid.';
+    $galat[] = 'Format email tidak valid.';
 } elseif (!surel_kampus($surel)) {
     $galat[] = galat_surel_kampus();
 }
@@ -48,7 +48,7 @@ if ($galat === []) {
     $cek->execute();
     foreach ($cek->get_result() as $baris) {
         if (mb_strtolower($baris['surel']) === $surel) {
-            $galat[] = 'Surel sudah terdaftar. Gunakan surel lain, atau masuk dengan akun tersebut.';
+            $galat[] = 'Email sudah terdaftar. Gunakan email lain, atau masuk dengan akun tersebut.';
         }
         if ($baris['nomor_identitas'] !== null && strcasecmp($baris['nomor_identitas'], $nim) === 0) {
             $galat[] = 'NIM sudah terdaftar. Satu NIM hanya dapat memiliki satu akun.';
@@ -77,9 +77,9 @@ try {
         throw $galat_db;
     }
     simpan_input_lama(['kata_sandi', 'konfirmasi_kata_sandi']);
-    set_flash('danger', 'Surel atau NIM sudah terdaftar.');
+    set_flash('danger', 'Email atau NIM sudah terdaftar.');
     alihkan('daftar.php');
 }
 
-set_flash('success', 'Registrasi berhasil. Silakan masuk dengan surel dan kata sandi Anda.');
+set_flash('success', 'Registrasi berhasil. Silakan masuk dengan email dan kata sandi Anda.');
 alihkan('masuk.php');
