@@ -36,6 +36,16 @@
 	--warna-di-atas-primer: #062a21;
 	--menu-teks: #2dd4aa;
 }
+/* Colours of the Sistem Informasi logo, used only as identity accents (top bar, active menu
+   marker, login panel). Teal stays the colour of everything clickable. */
+:root {
+	--arang: #242424;
+	--amber: #f7b012;
+}
+[data-bs-theme="dark"] {
+	--arang: #161616;
+}
+
 /* Text on a teal fill */
 .btn.btn-primary,
 .btn.btn-primary:hover,
@@ -59,9 +69,10 @@
 	letter-spacing: 0.02em;
 }
 
-/* ---- Auth pages (masuk.php, daftar.php): one centred card. Left: a teal panel with the
-   Undiksha logo and how RAMS works (hidden below lg). Right: the Sistem Informasi logo and the
-   form with floating labels. Same brand teal as the rest of the app. ---- */
+/* ---- Auth pages (masuk.php, daftar.php): one centred card. Left: a charcoal panel with the
+   Undiksha logo and how RAMS works (hidden below lg), in the charcoal and amber of the Sistem
+   Informasi logo. Right: the Sistem Informasi logo and the form with floating labels, in the
+   brand teal like the rest of the app. ---- */
 body.auth main.halaman-masuk {
 	display: flex;
 	flex-direction: column;
@@ -101,10 +112,11 @@ body.auth main.halaman-masuk {
 	padding: 3rem 3.25rem;
 	text-align: center;
 	color: #fff;
-	background: linear-gradient(160deg, #007a63 0%, #00473a 100%);
+	background: linear-gradient(160deg, #2e2e2e 0%, #161616 100%);
+	border-right: 4px solid var(--amber);
 }
 [data-bs-theme="dark"] .panel-masuk {
-	background: linear-gradient(160deg, #0a5446 0%, #032a22 100%);
+	background: linear-gradient(160deg, #242424 0%, #0e0e0e 100%);
 }
 @media (min-width: 992px) {
 	.panel-masuk {
@@ -167,7 +179,7 @@ body.auth main.halaman-masuk {
 	padding-left: 1.1rem;
 }
 
-/* Steps in the teal panel */
+/* Steps in the charcoal panel, numbered in amber */
 .langkah-auth {
 	width: 100%;
 	max-width: 400px;
@@ -188,8 +200,8 @@ body.auth main.halaman-masuk {
 	width: 36px;
 	height: 36px;
 	border-radius: 50%;
-	background: rgba(255, 255, 255, 0.15);
-	color: #fff;
+	background: var(--amber);
+	color: #242424;
 }
 .langkah-auth strong,
 .langkah-auth small {
@@ -222,6 +234,56 @@ body.auth main.halaman-masuk {
 	outline: none;
 }
 
+/* Amber marker on the left of the active sidebar item (logo colour, decoration only: the tint
+   and bold text already mark the item) */
+.menu-list > li > a.active::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 6px;
+	bottom: 6px;
+	width: 3px;
+	border-radius: 3px;
+	background: var(--amber);
+}
+
+/* ---- Top bar: charcoal with an amber line, like the Sistem Informasi logo. From xl the brand
+   cell spans only the first row (the template let it reach into the breadcrumb row), so the bar
+   is one straight band across the page. Collapsed-sidebar layouts keep the template grid. ---- */
+@media (min-width: 1200px) {
+	body:not(.auth):not(.sidebar-hide) main {
+		grid-template-areas: "brand head head" "sidebar pagehead pagehead" "sidebar wrapper wrapper" "sidebar footer footer";
+	}
+}
+body:not(.auth) main > .brand,
+body:not(.auth) main > header {
+	display: flex;
+	align-items: center;
+	background: var(--arang);
+	color: #ececec;
+	border-bottom: 3px solid var(--amber);
+}
+body:not(.auth) main > .brand {
+	border-right: 0;
+}
+body:not(.auth) main > .brand .text-gradient {
+	background: none;
+	-webkit-text-fill-color: var(--amber);
+	color: var(--amber);
+}
+body:not(.auth) main > .brand .btn,
+body:not(.auth) main > header > div > .text-muted,
+body:not(.auth) main > header .header-menu > li > .tombol-tema,
+body:not(.auth) main > header .header-menu > li > .dropdown-toggle {
+	color: #ececec !important;
+}
+body:not(.auth) main > header > div > .text-muted {
+	color: #c4c4c4 !important;
+}
+body:not(.auth) main > header .vr {
+	background-color: #8a8a8a;
+}
+
 /* ---- Active / hovered sidebar item (the template only styles :hover / :active). A lighter
    tint and a deeper teal text keep it above 4.5:1. ---- */
 .menu-list > li > a.active,
@@ -230,6 +292,7 @@ body.auth main.halaman-masuk {
 	color: var(--menu-teks, var(--accent-color));
 }
 .menu-list > li > a.active {
+	position: relative;
 	font-weight: 600;
 }
 

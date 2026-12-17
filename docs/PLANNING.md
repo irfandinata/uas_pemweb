@@ -44,15 +44,19 @@ Its useful parts (sidebar toggle, light/dark theme, tooltips, `initApexChart`) l
 Logos are transparent 160 px PNGs in `aset/gambar/`: the Sistem Informasi logo (`logo-si.png`,
 `logo_si()`) is the brand mark (header, sidebar, favicon, printed letterhead of
 `media/laporan.php`); the Undiksha logo (`logo-undiksha.png`, `logo_undiksha()`) appears only on
-the login / sign-up pages (teal panel, or above the form below `lg`).
+the login / sign-up pages (charcoal panel, or above the form below `lg`).
 
 Brand colour: one teal on every page, set in `gaya.css` over the template's CeruleanBlue theme —
 `#007a63` (5.3:1 with white) in light mode, `#2dd4aa` with dark text on fills in dark mode; the
 active sidebar item uses a lighter tint with `#00664f` text. Status badges and messages keep their
-own colours.
+own colours. The two colours of the Sistem Informasi logo, charcoal `#242424` and amber `#f7b012`
+(`--arang`, `--amber`), are identity accents only: the top bar (brand cell + header, one band from
+`xl` because the brand cell no longer spans the breadcrumb row) is charcoal with an amber bottom
+line, the active sidebar item has an amber marker, and the login panel is charcoal with amber step
+numbers and edge. Nothing clickable is amber, so it never reads as a warning.
 
 Login / sign-up layout (`$tata_letak = 'auth'`, `main.halaman-masuk`): one centred card. Left, a
-teal panel with the Undiksha logo, the tagline and the three steps (lg and up); right, the Sistem
+charcoal panel with the Undiksha logo, the tagline and the three steps (lg and up); right, the Sistem
 Informasi logo and the form with Bootstrap floating labels, in the same brand teal. Registration refuses an e-mail or NIM that is already
 registered (case-insensitive), with a message that says what to do.
 
