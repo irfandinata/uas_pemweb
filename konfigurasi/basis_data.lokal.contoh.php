@@ -9,5 +9,5 @@ return [
     'port'       => 3306,
     'pengguna'   => 'root',
     'kata_sandi' => '',
-    'nama'       => 'rams',
+    'nama'       => 'rams_5_b_sgr',
 ];
