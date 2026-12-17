@@ -37,7 +37,7 @@ Bootstrap 5 template.
 
 ## Features
 
-- **Mahasiswa**: register (NIM required), dashboard with own counts and latest submissions,
+- **Mahasiswa**: register (NIM and a campus e-mail @student.undiksha.ac.id required), dashboard with own counts and latest submissions,
   add / list / search / view submissions, edit or delete while still unreviewed, fix and resubmit
   rejected ones, see publication links, profile (name, e-mail, password).
 - **Tim Media**: dashboard with counts, charts and the waiting queue; all submissions with filters

@@ -42,6 +42,7 @@ require __DIR__ . '/komponen/kepala.php';
 								value="<?= e($lama['surel'] ?? '') ?>" maxlength="150" autocomplete="email" placeholder="Surel" required>
 							<label for="surel">Surel</label>
 						</div>
+						<div class="form-text">Email kampus: nama@<?= e(DOMAIN_SUREL_MAHASISWA) ?></div>
 					</li>
 					<li class="col-md-6">
 						<div class="form-floating">

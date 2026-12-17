@@ -34,6 +34,8 @@ if ($surel === '') {
     $galat[] = 'Surel wajib diisi.';
 } elseif (!surel_valid($surel)) {
     $galat[] = 'Format surel tidak valid.';
+} elseif (!surel_kampus($surel)) {
+    $galat[] = galat_surel_kampus();
 }
 
 if (($galat_sandi = galat_kata_sandi_baru($kata_sandi, $konfirmasi)) !== null) {
