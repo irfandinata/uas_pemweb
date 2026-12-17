@@ -58,18 +58,18 @@ if ($nama === '') {
 
 $surel_berubah = $surel !== mb_strtolower($akun['surel']);
 if (!surel_valid($surel)) {
-    $galat[] = 'Format surel tidak valid.';
+    $galat[] = 'Format email tidak valid.';
 } elseif ($surel_berubah && $pengguna['peran'] === 'mahasiswa' && !surel_kampus($surel)) {
     $galat[] = galat_surel_kampus();
 } elseif ($surel_berubah) {
     if (!password_verify($sandi_sekarang, $akun['kata_sandi'])) {
-        $galat[] = 'Masukkan kata sandi saat ini untuk mengubah surel.';
+        $galat[] = 'Masukkan kata sandi saat ini untuk mengubah email.';
     }
     $cek = db()->prepare('SELECT 1 FROM pengguna WHERE surel = ? AND id_pengguna <> ?');
     $cek->bind_param('si', $surel, $pengguna['id']);
     $cek->execute();
     if ($cek->get_result()->fetch_row() !== null) {
-        $galat[] = 'Surel sudah dipakai akun lain.';
+        $galat[] = 'Email sudah dipakai akun lain.';
     }
 }
 
@@ -88,7 +88,7 @@ try {
         throw $galat_db;
     }
     simpan_input_lama(['kata_sandi_sekarang']);
-    set_flash('danger', 'Surel sudah dipakai akun lain.');
+    set_flash('danger', 'Email sudah dipakai akun lain.');
     alihkan('mahasiswa/profil.php');
 }
 

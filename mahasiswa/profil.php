@@ -41,13 +41,13 @@ require __DIR__ . '/../komponen/navigasi.php';
 									<div class="form-text">NIM tidak dapat diubah. Hubungi Tim Media bila ada kesalahan.</div>
 								</div>
 								<div class="col-md-6">
-									<label class="form-label" for="surel">Surel</label>
+									<label class="form-label" for="surel">Email</label>
 									<input type="email" class="form-control" id="surel" name="surel" maxlength="150" required
 										value="<?= e($nilai['surel']) ?>" autocomplete="email">
 									<div class="form-text">Email baru harus email kampus (@<?= e(DOMAIN_SUREL_MAHASISWA) ?>).</div>
 								</div>
 								<div class="col-12">
-									<label class="form-label" for="kata_sandi_data">Kata sandi saat ini <span class="text-muted small">(wajib bila surel diubah)</span></label>
+									<label class="form-label" for="kata_sandi_data">Kata sandi saat ini <span class="text-muted small">(wajib bila email diubah)</span></label>
 									<input type="password" class="form-control" id="kata_sandi_data" name="kata_sandi_sekarang" autocomplete="current-password">
 								</div>
 							</div>
