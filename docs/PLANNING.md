@@ -44,12 +44,16 @@ Its useful parts (sidebar toggle, light/dark theme, tooltips, `initApexChart`) l
 Logos are transparent 160 px PNGs in `aset/gambar/`: the Sistem Informasi logo (`logo-si.png`,
 `logo_si()`) is the brand mark (header, sidebar, favicon, printed letterhead of
 `media/laporan.php`); the Undiksha logo (`logo-undiksha.png`, `logo_undiksha()`) appears only on
-the login / sign-up pages (blue panel, or above the form below `lg`).
+the login / sign-up pages (teal panel, or above the form below `lg`).
+
+Brand colour: one teal on every page, set in `gaya.css` over the template's CeruleanBlue theme —
+`#007a63` (5.3:1 with white) in light mode, `#2dd4aa` with dark text on fills in dark mode; the
+active sidebar item uses a lighter tint with `#00664f` text. Status badges and messages keep their
+own colours.
 
 Login / sign-up layout (`$tata_letak = 'auth'`, `main.halaman-masuk`): one centred card. Left, a
-blue panel with the Undiksha logo, the tagline and the three steps (lg and up); right, the Sistem
-Informasi logo and the form with Bootstrap floating labels. These pages use a deeper blue
-(`#1d5bbf`) instead of the app's cyan. Registration refuses an e-mail or NIM that is already
+teal panel with the Undiksha logo, the tagline and the three steps (lg and up); right, the Sistem
+Informasi logo and the form with Bootstrap floating labels, in the same brand teal. Registration refuses an e-mail or NIM that is already
 registered (case-insensitive), with a message that says what to do.
 
 Layout contract — a page sets these before including the components:
@@ -182,8 +186,7 @@ Single PHP array in `fungsi.php`, emitted to JS as JSON so form and server canno
 - Seed passwords (`KATA_SANDI_CONTOH`) trigger a change-password warning on login and are refused
   as new passwords.
 - Charts: `.grafik-batang[data-grafik]` (skrip.js, ApexCharts), one series in `--grafik-batang` —
-  a muted steel blue (#3a6ea8 light / #5f97cf dark) that passes the dataviz palette checks
-  (chroma >= 0.10, >= 3:1 on the card surface); they re-render on a theme switch (`rams:tema`
+  the brand teal (#007a63 light / #2dd4aa dark, >= 3:1 on the card surface); they re-render on a theme switch (`rams:tema`
   event). Reports always show the numbers as tables.
 - Status badges (`badge_status()`): muted slate / brick / leaf tones per theme, text >= 5:1 on its
   tint, fixed minimum width so columns line up.

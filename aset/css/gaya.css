@@ -1,26 +1,68 @@
 /* RAMS styles on top of the BVite theme (aset/vendor/bvite/css/style.min.css). */
 
+/* ---- One brand colour, teal, on every page. The template's CeruleanBlue theme mixes a cyan
+   primary (#00B8D6, white text on it is 2.4:1) with a teal accent (#00a686, 3.1:1 on white);
+   both become #007a63 (5.3:1 against white either way). Dark mode uses a light teal for text
+   and fills, with dark text on filled buttons. ---- */
+[data-bvite="theme-CeruleanBlue"] {
+	--primary-color: #007a63;
+	--primary-rgb: 0, 122, 99;
+	--accent-color: #007a63;
+	--accent-rgb: 0, 122, 99;
+	--theme-color1: #007a63;
+	--theme-color6: #007a63;
+	--bs-primary: #007a63;
+	--bs-primary-rgb: 0, 122, 99;
+	--bs-link-color: #007a63;
+	--bs-link-color-rgb: 0, 122, 99;
+	--bs-link-hover-color: #005c4a;
+	--bs-link-hover-color-rgb: 0, 92, 74;
+	--warna-di-atas-primer: #fff;
+	--menu-teks: #00664f;
+}
+[data-bs-theme="dark"] [data-bvite="theme-CeruleanBlue"] {
+	--primary-color: #2dd4aa;
+	--primary-rgb: 45, 212, 170;
+	--accent-color: #2dd4aa;
+	--accent-rgb: 45, 212, 170;
+	--theme-color1: #2dd4aa;
+	--theme-color6: #2dd4aa;
+	--bs-primary: #2dd4aa;
+	--bs-primary-rgb: 45, 212, 170;
+	--bs-link-color: #2dd4aa;
+	--bs-link-color-rgb: 45, 212, 170;
+	--bs-link-hover-color: #6be3c4;
+	--bs-link-hover-color-rgb: 107, 227, 196;
+	--warna-di-atas-primer: #062a21;
+	--menu-teks: #2dd4aa;
+}
+/* Text on a teal fill */
+.btn.btn-primary,
+.btn.btn-primary:hover,
+.btn.btn-primary:focus-visible,
+.btn.btn-primary:active,
+.btn.btn-outline-primary:hover,
+.pagination .page-item.active .page-link,
+.text-bg-primary {
+	color: var(--warna-di-atas-primer) !important;
+}
+
 /* ---- Avatar with user initials (replaces the template's photo avatar) ---- */
 .avatar-inisial {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	background: var(--primary-color);
-	color: #fff;
+	color: var(--warna-di-atas-primer, #fff);
 	font-weight: 700;
 	font-size: 0.85rem;
 	letter-spacing: 0.02em;
 }
 
-/* ---- Auth pages (masuk.php, daftar.php): one centred card. Left: a blue panel with the
+/* ---- Auth pages (masuk.php, daftar.php): one centred card. Left: a teal panel with the
    Undiksha logo and how RAMS works (hidden below lg). Right: the Sistem Informasi logo and the
-   form with floating labels. The pages use a deeper blue than the app's cyan. ---- */
+   form with floating labels. Same brand teal as the rest of the app. ---- */
 body.auth main.halaman-masuk {
-	--primary-color: #1d5bbf;
-	--primary-rgb: 29, 91, 191;
-	--bs-primary-rgb: 29, 91, 191;
-	--bs-link-color-rgb: 29, 91, 191;
-	--bs-link-hover-color-rgb: 20, 70, 150;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -29,27 +71,13 @@ body.auth main.halaman-masuk {
 	min-height: 100vh;
 	min-height: 100dvh;
 	padding: 2rem 1rem 1rem;
-	background: linear-gradient(135deg, #e8f0fb 0%, #f6f8fc 55%, #eef2f8 100%);
+	background: linear-gradient(135deg, #e6f4f0 0%, #f5f9f8 55%, #ecf3f1 100%);
 }
 [data-bs-theme="dark"] body.auth main.halaman-masuk {
-	--primary-color: #6ea0ec;
-	--primary-rgb: 110, 160, 236;
-	--bs-primary-rgb: 110, 160, 236;
-	--bs-link-color-rgb: 110, 160, 236;
-	--bs-link-hover-color-rgb: 150, 186, 242;
 	background: var(--bs-body-bg);
 }
 .halaman-masuk a:not(.btn):not(.merek-masuk) {
 	color: var(--primary-color);
-}
-.halaman-masuk .btn-primary {
-	background-color: #1d5bbf;
-	color: #fff;
-}
-.halaman-masuk .btn-primary:hover,
-.halaman-masuk .btn-primary:focus-visible {
-	background-color: #174a9e;
-	color: #fff;
 }
 .kartu-masuk {
 	display: flex;
@@ -73,10 +101,10 @@ body.auth main.halaman-masuk {
 	padding: 3rem 3.25rem;
 	text-align: center;
 	color: #fff;
-	background: linear-gradient(160deg, #2463c6 0%, #0e3f8e 100%);
+	background: linear-gradient(160deg, #007a63 0%, #00473a 100%);
 }
 [data-bs-theme="dark"] .panel-masuk {
-	background: linear-gradient(160deg, #1b4a94 0%, #0b2c63 100%);
+	background: linear-gradient(160deg, #0a5446 0%, #032a22 100%);
 }
 @media (min-width: 992px) {
 	.panel-masuk {
@@ -115,9 +143,9 @@ body.auth main.halaman-masuk {
 /* Messages on the auth pages: a tinted box with a 1px border in the same hue, bold text and no
    close button. Text on tint is at least 4.5:1 in both themes. */
 .halaman-masuk .alert {
-	--pesan-teks: #1d5bbf;
-	--pesan-latar: #eaf1fc;
-	--pesan-garis: #6c9be0;
+	--pesan-teks: #00664f;
+	--pesan-latar: #e6f4f0;
+	--pesan-garis: #4fb39c;
 	padding: 1rem 1.25rem;
 	border: 1px solid var(--pesan-garis);
 	border-radius: 0.5rem;
@@ -128,7 +156,7 @@ body.auth main.halaman-masuk {
 .halaman-masuk .alert-danger  { --pesan-teks: #c8164a; --pesan-latar: #fdeef3; --pesan-garis: #f0477a; }
 .halaman-masuk .alert-success { --pesan-teks: #1f7a45; --pesan-latar: #eaf7ef; --pesan-garis: #5cb985; }
 .halaman-masuk .alert-warning { --pesan-teks: #8a5a00; --pesan-latar: #fdf4e3; --pesan-garis: #e0a83a; }
-[data-bs-theme="dark"] .halaman-masuk .alert         { --pesan-teks: #9cc0f0; --pesan-latar: #1c2a40; --pesan-garis: #3f6db3; }
+[data-bs-theme="dark"] .halaman-masuk .alert         { --pesan-teks: #8fe0c9; --pesan-latar: #16302a; --pesan-garis: #2f8f78; }
 [data-bs-theme="dark"] .halaman-masuk .alert-danger  { --pesan-teks: #ff8fb0; --pesan-latar: #3a1c26; --pesan-garis: #b8355c; }
 [data-bs-theme="dark"] .halaman-masuk .alert-success { --pesan-teks: #8fd6a8; --pesan-latar: #1c3326; --pesan-garis: #3f8a5c; }
 [data-bs-theme="dark"] .halaman-masuk .alert-warning { --pesan-teks: #f2c46b; --pesan-latar: #3a2f1a; --pesan-garis: #a77a25; }
@@ -139,7 +167,7 @@ body.auth main.halaman-masuk {
 	padding-left: 1.1rem;
 }
 
-/* Steps in the blue panel */
+/* Steps in the teal panel */
 .langkah-auth {
 	width: 100%;
 	max-width: 400px;
@@ -194,10 +222,14 @@ body.auth main.halaman-masuk {
 	outline: none;
 }
 
-/* ---- Active sidebar item (the template only styles :hover / :active) ---- */
+/* ---- Active / hovered sidebar item (the template only styles :hover / :active). A lighter
+   tint and a deeper teal text keep it above 4.5:1. ---- */
+.menu-list > li > a.active,
+.menu-list > li > a:hover {
+	background: rgba(var(--accent-rgb), 0.15);
+	color: var(--menu-teks, var(--accent-color));
+}
 .menu-list > li > a.active {
-	background: rgba(var(--accent-rgb), 0.2);
-	color: var(--accent-color);
 	font-weight: 600;
 }
 
@@ -214,8 +246,8 @@ body.auth main.halaman-masuk {
 	text-align: start;
 }
 .menu-list .menu-tombol:hover {
-	background: rgba(var(--accent-rgb), 0.2);
-	color: var(--accent-color);
+	background: rgba(var(--accent-rgb), 0.15);
+	color: var(--menu-teks, var(--accent-color));
 }
 
 /* ---- Light / dark toggle: show the icon of the theme you can switch to ---- */
@@ -314,13 +346,13 @@ body.auth main.halaman-masuk {
 	font-variant-numeric: tabular-nums;
 }
 
-/* ---- Bar charts (skrip.js renders .grafik-batang). A muted steel blue, validated with the
-   dataviz palette checks (chroma >= 0.10, >= 3:1 against the card surface in each theme). ---- */
+/* ---- Bar charts (skrip.js renders .grafik-batang). The brand teal, >= 3:1 against the card
+   surface in each theme. ---- */
 :root {
-	--grafik-batang: #3a6ea8;
+	--grafik-batang: #007a63;
 }
 [data-bs-theme="dark"] {
-	--grafik-batang: #5f97cf;
+	--grafik-batang: #2dd4aa;
 }
 .grafik-batang {
 	min-height: 260px;
