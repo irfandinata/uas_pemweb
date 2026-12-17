@@ -44,6 +44,29 @@ function ikon(string $nama, int $ukuran = 20, string $kelas = ''): string
     );
 }
 
+/**
+ * Institution logos: Universitas Pendidikan Ganesha, then Program Studi Sistem Informasi
+ * (transparent PNGs in aset/gambar/, 160 px source).
+ */
+function logo_institusi(int $tinggi = 40, string $kelas = ''): string
+{
+    $logo = [
+        'gambar/logo-undiksha.png' => 'Logo Universitas Pendidikan Ganesha',
+        'gambar/logo-si.png'       => 'Logo Program Studi Sistem Informasi',
+    ];
+    $html = '';
+    foreach ($logo as $berkas => $alt) {
+        $html .= sprintf(
+            '<img src="%s" alt="%s" width="%3$d" height="%3$d" class="%4$s">',
+            e(aset($berkas)),
+            e($alt),
+            $tinggi,
+            e($kelas)
+        );
+    }
+    return $html;
+}
+
 /** RAMS brand mark: award icon in a rounded square using the theme's primary colour. */
 function logo_rams(int $tinggi = 28): string
 {

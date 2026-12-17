@@ -58,12 +58,20 @@ $kelas_body = 'layout-border svgstroke-a layout-default rightbar-hide' . ($tata_
 				<?= logo_rams(32) ?>
 				<span class="fw-bold ps-2 fs-5 text-gradient"><?= e(NAMA_APLIKASI) ?></span>
 			</a>
+			<!-- Institution logos here only while the illustration panel is hidden (below lg) -->
+			<div class="ms-auto d-flex d-lg-none gap-2"><?= logo_institusi(36) ?></div>
 		</div>
 
 		<!-- start: illustration -->
 		<aside class="px-xl-5 px-4 auth-aside">
 			<div class="ilustrasi-auth">
-				<span class="ilustrasi-lencana"><?= ikon('prestasi', 44) ?></span>
+				<div class="institusi-auth">
+					<div class="d-flex gap-2"><?= logo_institusi(64) ?></div>
+					<div class="small lh-sm">
+						<div class="fw-semibold">Program Studi Sistem Informasi</div>
+						<div class="text-muted">Universitas Pendidikan Ganesha</div>
+					</div>
+				</div>
 				<h2 class="fw-bold mt-4 mb-2">Setiap prestasi layak dikenali.</h2>
 				<p class="text-muted mb-4">Kirim prestasi akademik dan nonakademik Anda. Tim Media memeriksa dan
 					memublikasikannya melalui media resmi Program Studi Sistem Informasi.</p>

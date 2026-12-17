@@ -24,7 +24,14 @@ const JS_VENDOR = [
 
 		<!-- start: page footer -->
 		<footer class="<?= ($tata_letak ?? 'aplikasi') === 'auth' ? 'px-xl-5 px-4' : 'px-md-4 px-2' ?>">
+<?php if (($tata_letak ?? 'aplikasi') === 'auth'): ?>
 			<p class="mb-0 text-muted">&copy; <?= date('Y') ?> <?= e(NAMA_APLIKASI) ?> &middot; Program Studi Sistem Informasi</p>
+<?php else: ?>
+			<p class="mb-0 text-muted d-flex align-items-center gap-2">
+				<span class="d-none d-md-inline-flex gap-1"><?= logo_institusi(22) ?></span>
+				<span>&copy; <?= date('Y') ?> <?= e(NAMA_APLIKASI) ?> &middot; Program Studi Sistem Informasi<span class="d-none d-md-inline">, Universitas Pendidikan Ganesha</span></span>
+			</p>
+<?php endif; ?>
 		</footer>
 
 	</main>
