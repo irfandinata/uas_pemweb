@@ -98,7 +98,7 @@ konfigurasi/pengajuan.php (+)  validasi_pengajuan(), hak_mahasiswa(), ambil_peng
 konfigurasi/laporan.php (+)    recap filters and aggregates (by kategori, tingkat, month × status), chart data
 konfigurasi/batas_percobaan.php (+)  login throttling
 pemeriksaan/cek_autentikasi.php  pemeriksaan/cek_media.php
-pemeriksaan/cek_mahasiswa.php (+)   (guards also enforce a 2-hour idle timeout and re-read the account)
+pemeriksaan/cek_mahasiswa.php (+)   (guards also enforce a 20-minute idle timeout and re-read the account)
 mahasiswa/ dasbor, pengajuan, tambah_pengajuan, ubah_pengajuan, detail_pengajuan, profil (+)
 media/     dasbor, pengajuan, detail_pengajuan, publikasi, pengguna, laporan, ekspor_laporan (+ CSV)
 aksi/      simpan_pengajuan, ubah_pengajuan, hapus_pengajuan, tolak_pengajuan, simpan_publikasi,

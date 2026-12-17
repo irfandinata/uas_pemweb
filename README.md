@@ -49,7 +49,7 @@ Bootstrap 5 template.
 
 Passwords are hashed with `password_hash()` (bcrypt); all queries are prepared statements; all
 output is escaped; every form carries a CSRF token; status changes run in transactions on locked
-rows; sessions use HttpOnly + SameSite cookies, are renewed on login and expire after 2 hours
+rows; sessions use HttpOnly + SameSite cookies, are renewed on login and expire after 20 minutes
 idle; role, ownership and every business rule are checked on the server.
 
 Also built in:

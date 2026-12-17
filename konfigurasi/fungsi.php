@@ -72,8 +72,8 @@ const NAMA_BULAN = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
  */
 const KATA_SANDI_CONTOH = ['Media#2026', 'Mahasiswa#2026'];
 
-/** Log a user out after this many seconds without a request. */
-const BATAS_DIAM_SESI = 7200;
+/** Log a user out after this many seconds without a request (20 minutes). */
+const BATAS_DIAM_SESI = 1200;
 
 // ---------------------------------------------------------------------------
 // CSRF
