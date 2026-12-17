@@ -139,7 +139,7 @@ function ambil_riwayat(int $id_pengajuan): array
 function ambil_publikasi(int $id_pengajuan): array
 {
     $stmt = db()->prepare(
-        'SELECT p.media_publikasi, p.tautan_publikasi, p.diterbitkan_pada, u.nama_lengkap AS penerbit
+        'SELECT p.id_publikasi, p.media_publikasi, p.tautan_publikasi, p.diterbitkan_pada, u.nama_lengkap AS penerbit
          FROM publikasi p JOIN pengguna u ON u.id_pengguna = p.id_penerbit
          WHERE p.id_pengajuan = ?
          ORDER BY p.diterbitkan_pada, p.id_publikasi'
@@ -147,6 +147,30 @@ function ambil_publikasi(int $id_pengajuan): array
     $stmt->bind_param('i', $id_pengajuan);
     $stmt->execute();
     return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+}
+
+/**
+ * Check the posted publication fields (rule 7): media from the list, a full http(s) URL and a
+ * real date that is not in the future. Returns [errors, date or null]. The check against the
+ * activity date needs the locked submission row and stays in the handler.
+ */
+function periksa_isian_publikasi(string $media, string $tautan, string $waktu): array
+{
+    $galat = [];
+    if (!isset(MEDIA_PUBLIKASI[$media])) {
+        $galat[] = 'Pilih media publikasi yang tersedia.';
+    }
+    if (!url_valid($tautan)) {
+        $galat[] = 'URL publikasi harus berupa URL lengkap yang diawali http:// atau https:// (maks. 500 karakter).';
+    }
+    $waktu_terbit = DateTime::createFromFormat('!Y-m-d\TH:i', $waktu);
+    if ($waktu_terbit === false || $waktu_terbit->format('Y-m-d\TH:i') !== $waktu) {
+        $galat[]      = 'Tanggal publikasi tidak valid.';
+        $waktu_terbit = null;
+    } elseif ($waktu_terbit > new DateTime('+5 minutes')) {
+        $galat[] = 'Tanggal publikasi tidak boleh di masa depan. Catat tautan setelah konten benar-benar terbit.';
+    }
+    return [$galat, $waktu_terbit];
 }
 
 /** Positive integer id from a query/form value, or 0. */

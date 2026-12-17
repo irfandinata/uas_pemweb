@@ -4,7 +4,8 @@
  * Shared by mahasiswa/detail_pengajuan.php and media/detail_pengajuan.php.
  *
  * Expects: $data (pengajuan row), $riwayat (ambil_riwayat()), $publikasi (ambil_publikasi()),
- * optionally $pengusul (['nama' => …, 'nim' => …, 'surel' => …]) for the Tim Media view.
+ * optionally $pengusul (['nama' => …, 'nim' => …, 'surel' => …]) for the Tim Media view and
+ * $ubah_publikasi (true: an "Ubah" button per link opening #dialog-ubah-tautan-<id_publikasi>).
  */
 
 declare(strict_types=1);
@@ -69,8 +70,14 @@ $baris_data = [
 							<ul class="list-unstyled mb-0">
 <?php foreach ($publikasi as $pub): ?>
 								<li class="mb-3">
-									<span class="badge bg-success-subtle text-success-emphasis"><?= e(MEDIA_PUBLIKASI[$pub['media_publikasi']] ?? $pub['media_publikasi']) ?></span>
-									<span class="small text-muted ms-1"><?= e(format_tanggal($pub['diterbitkan_pada'], true)) ?></span>
+									<div class="d-flex align-items-center gap-2">
+										<span class="badge bg-success-subtle text-success-emphasis"><?= e(MEDIA_PUBLIKASI[$pub['media_publikasi']] ?? $pub['media_publikasi']) ?></span>
+										<span class="small text-muted"><?= e(format_tanggal($pub['diterbitkan_pada'], true)) ?></span>
+<?php if (!empty($ubah_publikasi)): ?>
+										<button type="button" class="btn btn-sm btn-link p-0 ms-auto text-decoration-none" data-bs-toggle="modal" data-bs-target="#dialog-ubah-tautan-<?= (int) $pub['id_publikasi'] ?>"
+											aria-label="Ubah tautan <?= e(MEDIA_PUBLIKASI[$pub['media_publikasi']] ?? $pub['media_publikasi']) ?>">Ubah</button>
+<?php endif; ?>
+									</div>
 									<div class="text-break"><a href="<?= e($pub['tautan_publikasi']) ?>" target="_blank" rel="noopener noreferrer"><?= e($pub['tautan_publikasi']) ?></a></div>
 								</li>
 <?php endforeach; ?>
