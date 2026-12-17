@@ -46,6 +46,57 @@
 	--arang: #161616;
 }
 
+/* Muted text (.text-muted): the template uses one fixed grey, #9399a1, in both themes, which is
+   2.6:1 on the light page. A darker grey in light mode (4.9:1 on the page, 5.4:1 on cards) and a
+   slightly lighter one in dark mode keep captions and dates readable. */
+.text-muted {
+	color: #646b74 !important;
+}
+.fill-muted {
+	fill: #646b74 !important;
+}
+[data-bs-theme="dark"] .text-muted {
+	color: #a3aab3 !important;
+}
+[data-bs-theme="dark"] .fill-muted {
+	fill: #a3aab3 !important;
+}
+
+/* Outline buttons on the grey page (Rekapitulasi, Unduh CSV, Tolak): Bootstrap's #6c757d and
+   #dc3545 are 4.2:1 and 4.1:1 there; one step darker passes 4.5:1. Dark mode gets lighter
+   values for the same reason. */
+[data-bs-theme="light"] .btn-outline-secondary {
+	--bs-btn-color: #5c636a;
+	--bs-btn-border-color: #5c636a;
+	--bs-btn-hover-bg: #5c636a;
+	--bs-btn-hover-border-color: #5c636a;
+	--bs-btn-active-bg: #5c636a;
+	--bs-btn-active-border-color: #5c636a;
+}
+[data-bs-theme="light"] .btn-outline-danger {
+	--bs-btn-color: #c82333;
+	--bs-btn-border-color: #c82333;
+	--bs-btn-hover-bg: #c82333;
+	--bs-btn-hover-border-color: #c82333;
+	--bs-btn-active-bg: #c82333;
+	--bs-btn-active-border-color: #c82333;
+}
+
+[data-bs-theme="dark"] .btn-outline-secondary {
+	--bs-btn-color: #adb5bd;
+	--bs-btn-border-color: #adb5bd;
+	--bs-btn-hover-color: #1b1a1e;
+	--bs-btn-hover-bg: #adb5bd;
+	--bs-btn-hover-border-color: #adb5bd;
+}
+[data-bs-theme="dark"] .btn-outline-danger {
+	--bs-btn-color: #ea868f;
+	--bs-btn-border-color: #ea868f;
+	--bs-btn-hover-color: #1b1a1e;
+	--bs-btn-hover-bg: #ea868f;
+	--bs-btn-hover-border-color: #ea868f;
+}
+
 /* Text on a teal fill */
 .btn.btn-primary,
 .btn.btn-primary:hover,
@@ -53,6 +104,7 @@
 .btn.btn-primary:active,
 .btn.btn-outline-primary:hover,
 .pagination .page-item.active .page-link,
+.badge.bg-primary,
 .text-bg-primary {
 	color: var(--warna-di-atas-primer) !important;
 }
