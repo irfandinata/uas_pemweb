@@ -115,11 +115,16 @@ $aksi_header   = '<a class="btn btn-outline-secondary btn-sm" href="'
 require __DIR__ . '/../komponen/kepala.php';
 require __DIR__ . '/../komponen/navigasi.php';
 ?>
-			<div class="d-none d-print-block mb-3">
-				<h4 class="fw-bold mb-1">Rekapitulasi Prestasi Mahasiswa</h4>
-				<div>Program Studi Sistem Informasi</div>
-				<div class="small"><?= e(implode(' · ', $keterangan)) ?></div>
-				<div class="small text-muted">Dicetak <?= e(format_tanggal(date('Y-m-d H:i:s'), true)) ?> oleh <?= e($pengguna['nama']) ?></div>
+			<!-- Print letterhead: Undiksha logo, title, Sistem Informasi logo -->
+			<div class="d-none d-print-flex align-items-center gap-3 mb-3 pb-2 border-bottom text-center">
+				<img src="<?= e(aset('gambar/logo-undiksha.png')) ?>" alt="Logo Universitas Pendidikan Ganesha" width="64" height="64">
+				<div class="flex-grow-1">
+					<h4 class="fw-bold mb-1">Rekapitulasi Prestasi Mahasiswa</h4>
+					<div>Program Studi Sistem Informasi &middot; Universitas Pendidikan Ganesha</div>
+					<div class="small"><?= e(implode(' · ', $keterangan)) ?></div>
+					<div class="small text-muted">Dicetak <?= e(format_tanggal(date('Y-m-d H:i:s'), true)) ?> oleh <?= e($pengguna['nama']) ?></div>
+				</div>
+				<img src="<?= e(aset('gambar/logo-si.png')) ?>" alt="Logo Program Studi Sistem Informasi" width="64" height="64">
 			</div>
 
 			<div class="card mb-3 d-print-none">
