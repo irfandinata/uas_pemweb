@@ -44,7 +44,13 @@ Its useful parts (sidebar toggle, light/dark theme, tooltips, `initApexChart`) l
 Logos are transparent 160 px PNGs in `aset/gambar/`: the Sistem Informasi logo (`logo-si.png`,
 `logo_si()`) is the brand mark (header, sidebar, favicon, printed letterhead of
 `media/laporan.php`); the Undiksha logo (`logo-undiksha.png`, `logo_undiksha()`) appears only on
-the login / sign-up pages (illustration panel, or the header below `lg`).
+the login / sign-up pages (blue panel, or above the form below `lg`).
+
+Login / sign-up layout (`$tata_letak = 'auth'`, `main.halaman-masuk`): one centred card. Left, a
+blue panel with the Undiksha logo, the tagline and the three steps (lg and up); right, the Sistem
+Informasi logo and the form with Bootstrap floating labels. These pages use a deeper blue
+(`#1d5bbf`) instead of the app's cyan. Registration refuses an e-mail or NIM that is already
+registered (case-insensitive), with a message that says what to do.
 
 Layout contract — a page sets these before including the components:
 

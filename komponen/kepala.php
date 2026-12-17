@@ -49,42 +49,32 @@ $kelas_body = 'layout-border svgstroke-a layout-default rightbar-hide' . ($tata_
 
 <body data-bvite="theme-CeruleanBlue" class="<?= e($kelas_body) ?>">
 
-	<main class="container-fluid px-0">
+	<main class="container-fluid px-0<?= $tata_letak === 'auth' ? ' halaman-masuk' : '' ?>">
 <?php if ($tata_letak === 'auth'): ?>
 
-		<!-- start: project logo -->
-		<div class="px-xl-5 px-4 auth-header" data-bs-theme="none">
-			<a href="<?= e(url('index.php')) ?>" class="brand-icon text-decoration-none d-flex align-items-center" title="<?= e(NAMA_LENGKAP_APLIKASI) ?>">
-				<?= logo_si(32) ?>
-				<span class="fw-bold ps-2 fs-5 text-gradient"><?= e(NAMA_APLIKASI) ?></span>
-			</a>
-			<!-- University logo here only while the illustration panel is hidden (below lg) -->
-			<div class="ms-auto d-flex d-lg-none"><?= logo_undiksha(36) ?></div>
-		</div>
+		<div class="kartu-masuk">
 
-		<!-- start: illustration -->
-		<aside class="px-xl-5 px-4 auth-aside">
-			<div class="ilustrasi-auth">
-				<div class="institusi-auth">
-					<div class="d-flex gap-2"><?= logo_undiksha(64) ?><?= logo_si(64) ?></div>
-					<div class="small lh-sm">
-						<div class="fw-semibold">Program Studi Sistem Informasi</div>
-						<div class="text-muted">Universitas Pendidikan Ganesha</div>
-					</div>
-				</div>
+			<!-- Left: university logo and how RAMS works (lg and up) -->
+			<aside class="panel-masuk">
+				<?= logo_undiksha(104) ?>
 				<h2 class="fw-bold mt-4 mb-2">Setiap prestasi layak dikenali.</h2>
-				<p class="text-muted mb-4">Kirim prestasi akademik dan nonakademik Anda. Tim Media memeriksa dan
+				<p class="mb-4">Kirim prestasi akademik dan nonakademik Anda. Tim Media memeriksa dan
 					memublikasikannya melalui media resmi Program Studi Sistem Informasi.</p>
-				<ol class="langkah-auth list-unstyled mb-0">
+				<ol class="langkah-auth list-unstyled mb-4">
 					<li><span><?= ikon('kirim', 20) ?></span><div><strong>Kirim</strong><small>Isi data prestasi dan tautan bukti.</small></div></li>
 					<li><span><?= ikon('daftar', 20) ?></span><div><strong>Diperiksa</strong><small>Tim Media memeriksa kelengkapan data.</small></div></li>
 					<li><span><?= ikon('terbit', 20) ?></span><div><strong>Terbit</strong><small>Prestasi dipublikasikan beserta tautannya.</small></div></li>
 				</ol>
-			</div>
-		</aside>
+				<div class="small opacity-75">Program Studi Sistem Informasi &middot; Universitas Pendidikan Ganesha</div>
+			</aside>
 
-		<!-- start: page body area -->
-		<div class="px-xl-5 px-4 auth-body">
-		<div class="isi-auth">
+			<!-- Right: brand and the page's form -->
+			<div class="isi-masuk">
+				<a href="<?= e(url('index.php')) ?>" class="merek-masuk" title="<?= e(NAMA_LENGKAP_APLIKASI) ?>">
+					<span class="d-flex align-items-center gap-3">
+						<span class="d-lg-none"><?= logo_undiksha(64) ?></span><?= logo_si(72) ?>
+					</span>
+					<span class="fw-bold fs-5 text-gradient"><?= e(NAMA_APLIKASI) ?></span>
+				</a>
 <?php require __DIR__ . '/pesan.php'; ?>
 <?php endif; ?>

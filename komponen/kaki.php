@@ -18,12 +18,12 @@ const JS_VENDOR = [
 ];
 ?>
 <?php if (($tata_letak ?? 'aplikasi') === 'auth'): ?>
-		</div><!-- .isi-auth -->
+			</div><!-- .isi-masuk -->
 <?php endif; ?>
 		</div>
 
 		<!-- start: page footer -->
-		<footer class="<?= ($tata_letak ?? 'aplikasi') === 'auth' ? 'px-xl-5 px-4' : 'px-md-4 px-2' ?>">
+		<footer class="<?= ($tata_letak ?? 'aplikasi') === 'auth' ? 'justify-content-center text-center' : 'px-md-4 px-2' ?>">
 			<p class="mb-0 text-muted">&copy; <?= date('Y') ?> <?= e(NAMA_APLIKASI) ?> &middot; Program Studi Sistem Informasi</p>
 		</footer>
 

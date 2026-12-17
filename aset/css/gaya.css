@@ -12,27 +12,118 @@
 	letter-spacing: 0.02em;
 }
 
-/* ---- Auth pages: .auth-body is a flex row; keep alerts above the form in one column ---- */
-.isi-auth {
-	width: 100%;
-	max-width: 460px;
-}
-
-/* ---- Auth pages: illustration panel (replaces the template's stock photo) ---- */
-.ilustrasi-auth {
-	max-width: 420px;
-}
-.institusi-auth {
+/* ---- Auth pages (masuk.php, daftar.php): one centred card. Left: a blue panel with the
+   Undiksha logo and how RAMS works (hidden below lg). Right: the Sistem Informasi logo and the
+   form with floating labels. The pages use a deeper blue than the app's cyan. ---- */
+body.auth main.halaman-masuk {
+	--primary-color: #1d5bbf;
+	--primary-rgb: 29, 91, 191;
+	--bs-primary-rgb: 29, 91, 191;
+	--bs-link-color-rgb: 29, 91, 191;
+	--bs-link-hover-color-rgb: 20, 70, 150;
 	display: flex;
+	flex-direction: column;
 	align-items: center;
+	justify-content: center;
 	gap: 1rem;
+	min-height: 100vh;
+	min-height: 100dvh;
+	padding: 2rem 1rem 1rem;
+	background: linear-gradient(135deg, #e8f0fb 0%, #f6f8fc 55%, #eef2f8 100%);
+}
+[data-bs-theme="dark"] body.auth main.halaman-masuk {
+	--primary-color: #6ea0ec;
+	--primary-rgb: 110, 160, 236;
+	--bs-primary-rgb: 110, 160, 236;
+	--bs-link-color-rgb: 110, 160, 236;
+	--bs-link-hover-color-rgb: 150, 186, 242;
+	background: var(--bs-body-bg);
+}
+.halaman-masuk a:not(.btn):not(.merek-masuk) {
+	color: var(--primary-color);
+}
+.halaman-masuk .btn-primary {
+	background-color: #1d5bbf;
+	color: #fff;
+}
+.halaman-masuk .btn-primary:hover,
+.halaman-masuk .btn-primary:focus-visible {
+	background-color: #174a9e;
+	color: #fff;
+}
+.kartu-masuk {
+	display: flex;
+	width: 100%;
+	max-width: 1080px;
+	overflow: hidden;
+	border-radius: 1.25rem;
+	background: var(--card-color, var(--bs-body-bg));
+	box-shadow: 0 24px 60px -24px rgba(16, 42, 90, 0.35);
+}
+[data-bs-theme="dark"] .kartu-masuk {
+	border: 1px solid var(--bs-border-color);
+	box-shadow: none;
+}
+.panel-masuk {
+	display: none;
+	flex: 1 1 50%;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 3rem 3.25rem;
+	text-align: center;
+	color: #fff;
+	background: linear-gradient(160deg, #2463c6 0%, #0e3f8e 100%);
+}
+[data-bs-theme="dark"] .panel-masuk {
+	background: linear-gradient(160deg, #1b4a94 0%, #0b2c63 100%);
+}
+@media (min-width: 992px) {
+	.panel-masuk {
+		display: flex;
+	}
+}
+.panel-masuk h2 {
+	color: #fff;
+}
+.panel-masuk p {
+	color: rgba(255, 255, 255, 0.85);
+}
+.isi-masuk {
+	flex: 1 1 50%;
+	min-width: 0;
+	padding: 2.5rem 3rem;
+}
+@media (max-width: 575.98px) {
+	.isi-masuk {
+		padding: 2rem 1.25rem;
+	}
+}
+.merek-masuk {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.35rem;
+	margin-bottom: 1.25rem;
+	text-decoration: none;
+}
+.halaman-masuk > footer {
+	height: auto;
+	margin-top: 0;
+	font-size: 0.875rem;
+}
+/* Steps in the blue panel */
+.langkah-auth {
+	width: 100%;
+	max-width: 400px;
+	text-align: left;
 }
 .langkah-auth li {
 	display: flex;
 	gap: 0.85rem;
 	align-items: flex-start;
 	padding: 0.75rem 0;
-	border-top: 1px solid var(--bs-border-color);
+	border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 .langkah-auth li > span {
 	flex-shrink: 0;
@@ -42,15 +133,15 @@
 	width: 36px;
 	height: 36px;
 	border-radius: 50%;
-	background: rgba(var(--bs-primary-rgb), 0.12);
-	color: var(--bs-primary-text-emphasis);
+	background: rgba(255, 255, 255, 0.15);
+	color: #fff;
 }
 .langkah-auth strong,
 .langkah-auth small {
 	display: block;
 }
 .langkah-auth small {
-	color: var(--bs-secondary-color);
+	color: rgba(255, 255, 255, 0.8);
 }
 
 /* ---- Active sidebar item (the template only styles :hover / :active) ---- */
@@ -293,7 +384,7 @@ div.dataTables_wrapper div.dataTables_info {
 	opacity: 0.7;
 }
 .auth .form-control:hover,
-.auth .input-group:hover > .form-control,
+.auth .input-group:hover .form-control,
 .auth .input-group:hover > .tombol-sandi {
 	border-color: rgba(var(--bs-body-color-rgb), 0.3);
 }
@@ -309,16 +400,16 @@ div.dataTables_wrapper div.dataTables_info {
 	border-radius: var(--bs-border-radius);
 	transition: box-shadow 0.15s ease;
 }
-.auth .input-group > .form-control {
+.auth .input-group .form-control {
 	border-right: 0;
 }
-.auth .input-group > .form-control:focus {
+.auth .input-group .form-control:focus {
 	box-shadow: none;
 }
 .auth .input-group:focus-within {
 	box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.16);
 }
-.auth .input-group:focus-within > .form-control,
+.auth .input-group:focus-within .form-control,
 .auth .input-group:focus-within > .tombol-sandi {
 	background-color: var(--bs-body-bg);
 	border-color: var(--primary-color);
@@ -329,17 +420,13 @@ div.dataTables_wrapper div.dataTables_info {
 	background-color: rgba(var(--primary-rgb), 0.12);
 	box-shadow: none;
 }
-/* The label of the active field reads a little stronger. */
-.auth li:focus-within > .form-label {
-	color: var(--bs-emphasis-color);
-	font-weight: 600;
+/* Floating labels: the label of the active field takes the theme colour. */
+.auth .form-floating > .form-control:focus ~ label {
+	color: var(--primary-color);
 }
-
-/* Auth pages: the template fixes .auth-body to the viewport height, so a tall form (daftar.php
-   on a phone) spilled over the logo and the footer. Let it grow with its content instead. */
-body.auth main .auth-body {
-	height: auto;
-	min-height: calc(100vh - 150px);
-	padding-top: 1rem;
-	padding-bottom: 1rem;
+.auth .form-floating > label {
+	color: var(--bs-secondary-color);
+}
+.auth .input-group > .form-floating {
+	flex: 1 1 auto;
 }
