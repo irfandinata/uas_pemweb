@@ -382,14 +382,22 @@ body:not(.auth) main > header .vr {
 	}
 }
 
-/* ---- Recap tables (media/laporan.php): compact rows, plain group rows, ruled total ---- */
+/* ---- Recap tables (media/laporan.php): compact rows, tinted group rows with a rule above
+   each group, ruled total ---- */
 .card .tabel-rekap > :not(caption) > * > * {
 	padding-top: 0.55rem;
 	padding-bottom: 0.55rem;
 }
 .tabel-rekap .baris-kelompok > * {
-	font-weight: 600;
-	border-top: var(--bs-border-width) solid var(--bs-border-color);
+	--bs-table-bg: rgba(var(--primary-rgb), 0.08);
+	font-weight: 700;
+	color: var(--bs-emphasis-color);
+	border-top: 2px solid rgba(var(--primary-rgb), 0.45);
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+}
+.tabel-rekap tbody > .baris-kelompok:first-child > * {
+	border-top: 0;
 }
 .tabel-rekap .baris-anak > td:first-child {
 	padding-left: 1.85rem;
