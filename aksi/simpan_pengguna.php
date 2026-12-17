@@ -42,7 +42,7 @@ function ambil_akun(int $id): ?array
  *
  * @return array{0: array{nama: string, nim: ?string, surel: string}, 1: list<string>}
  */
-function validasi_data_akun(string $peran, ?int $kecuali_id): array
+function validasi_data_akun(string $peran, ?int $kecuali_id, ?string $surel_lama = null): array
 {
     $nama  = input('nama_lengkap');
     $nim   = input('nomor_identitas');
@@ -65,6 +65,8 @@ function validasi_data_akun(string $peran, ?int $kecuali_id): array
 
     if (!surel_valid($surel)) {
         $galat[] = 'Format surel tidak valid.';
+    } elseif ($peran === 'mahasiswa' && $surel !== mb_strtolower((string) $surel_lama) && !surel_kampus($surel)) {
+        $galat[] = galat_surel_kampus();
     }
 
     if ($galat === []) {
@@ -133,7 +135,7 @@ switch ($aksi) {
             set_flash('danger', 'Pengguna tidak ditemukan.');
             alihkan($halaman_daftar);
         }
-        [$data, $galat] = validasi_data_akun($akun['peran'], $id);
+        [$data, $galat] = validasi_data_akun($akun['peran'], $id, $akun['surel']);
         if ($galat !== []) {
             gagal($galat, $kembali);
         }

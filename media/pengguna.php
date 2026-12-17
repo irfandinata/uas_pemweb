@@ -102,6 +102,7 @@ require __DIR__ . '/../komponen/navigasi.php';
 						<div class="col-md-8">
 							<label class="form-label" for="surel">Surel <span class="text-danger">*</span></label>
 							<input type="email" class="form-control" id="surel" name="surel" maxlength="150" required autocomplete="off" value="<?= e($lama['surel'] ?? '') ?>">
+							<div class="form-text">Mahasiswa wajib memakai email kampus (@<?= e(DOMAIN_SUREL_MAHASISWA) ?>).</div>
 						</div>
 						<div class="col-md-6">
 							<label class="form-label" for="kata_sandi">Kata sandi awal <span class="text-danger">*</span></label>
@@ -147,6 +148,9 @@ require __DIR__ . '/../komponen/navigasi.php';
 								<div class="col-md-7">
 									<label class="form-label" for="surel">Surel <span class="text-danger">*</span></label>
 									<input type="email" class="form-control" id="surel" name="surel" maxlength="150" required autocomplete="off" value="<?= e($lama['surel'] ?? $akun['surel']) ?>">
+<?php if ($akun['peran'] === 'mahasiswa'): ?>
+									<div class="form-text">Email baru harus email kampus (@<?= e(DOMAIN_SUREL_MAHASISWA) ?>).</div>
+<?php endif; ?>
 								</div>
 							</div>
 							<p class="small text-muted mt-3 mb-0">
