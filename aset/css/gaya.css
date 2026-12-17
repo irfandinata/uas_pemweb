@@ -171,17 +171,27 @@ body.auth main.halaman-masuk {
 	color: rgba(255, 255, 255, 0.8);
 }
 
-/* ---- Solid lines instead of the template's dashed ones: messages (.alert), card footers and
-   the keyboard focus outline of form fields ---- */
+/* ---- Solid lines instead of the template's dashed ones: messages (.alert), card footers ---- */
 .alert {
 	border-style: solid;
 }
 .card .card-footer {
 	border-top-style: solid;
 }
+
+/* ---- Form fields, every page: the text keeps the body colour while typing (the template turned
+   it cyan), and the active field gets a theme-colour border with a light ring instead of the
+   template's drop shadow and the extra outline 3px outside the field. Validation states keep
+   their own red / green ring (more specific Bootstrap rules). ---- */
+.form-control:focus,
+.form-select:focus {
+	color: var(--bs-body-color);
+	border-color: var(--primary-color);
+	box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.15);
+}
 .form-control:focus-visible,
 .form-select:focus-visible {
-	outline-style: solid;
+	outline: none;
 }
 
 /* ---- Active sidebar item (the template only styles :hover / :active) ---- */
