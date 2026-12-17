@@ -141,7 +141,7 @@ foreach (array_slice(preg_split('/\s+/', trim($pengguna_aktif['nama'])) ?: [], 0
 						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
 					</div>
 					<div class="modal-body">
-						<p class="mb-0">Sesi Anda akan diakhiri. Untuk kembali, Anda perlu masuk lagi dengan surel dan kata sandi.</p>
+						<p class="mb-0">Sesi Anda akan diakhiri. Untuk kembali, Anda perlu masuk lagi dengan username dan kata sandi.</p>
 					</div>
 					<div class="modal-footer">
 						<button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
