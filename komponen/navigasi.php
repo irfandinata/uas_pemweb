@@ -48,7 +48,7 @@ foreach (array_slice(preg_split('/\s+/', trim($pengguna_aktif['nama'])) ?: [], 0
 						<?= ikon('menu', 26) ?>
 					</button>
 					<a href="<?= e(url('index.php')) ?>" class="brand-icon text-decoration-none d-flex align-items-center" title="<?= e(NAMA_LENGKAP_APLIKASI) ?>">
-						<?= logo_rams(28) ?>
+						<?= logo_si(28) ?>
 						<span class="fw-bold ps-2 fs-5 d-none d-xl-inline-flex text-gradient"><?= e(NAMA_APLIKASI) ?></span>
 					</a>
 				</div>
@@ -101,7 +101,7 @@ foreach (array_slice(preg_split('/\s+/', trim($pengguna_aktif['nama'])) ?: [], 0
 				<div class="offcanvas offcanvas-start" data-bs-scroll="true" tabindex="-1" id="offcanvas_Navbar">
 					<div class="offcanvas-header">
 						<div class="d-flex align-items-center">
-							<?= logo_rams(26) ?>
+							<?= logo_si(26) ?>
 							<span class="fs-5 ms-2"><?= e(NAMA_APLIKASI) ?></span>
 						</div>
 						<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>

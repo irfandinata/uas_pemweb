@@ -40,10 +40,11 @@ are copied into `aset/vendor/bvite/`:
 
 The template's `js/main.js` is **not** used: it throws when the demo settings panel is absent.
 Its useful parts (sidebar toggle, light/dark theme, tooltips, `initApexChart`) live in
-`aset/js/skrip.js`. Icons are inline SVG (`komponen/ikon.php`), the logo is `aset/gambar/logo.svg`.
-Institution logos (`aset/gambar/logo-undiksha.png`, `logo-si.png`: transparent 160 px PNGs, drawn
-by `logo_institusi()`) appear in the login / sign-up panel (in the header below `lg`), in the app
-footer and in the printed letterhead of `media/laporan.php`.
+`aset/js/skrip.js`. Icons are inline SVG (`komponen/ikon.php`).
+Logos are transparent 160 px PNGs in `aset/gambar/`: the Sistem Informasi logo (`logo-si.png`,
+`logo_si()`) is the brand mark (header, sidebar, favicon, printed letterhead of
+`media/laporan.php`); the Undiksha logo (`logo-undiksha.png`, `logo_undiksha()`) appears only on
+the login / sign-up pages (illustration panel, or the header below `lg`).
 
 Layout contract — a page sets these before including the components:
 

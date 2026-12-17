@@ -44,38 +44,26 @@ function ikon(string $nama, int $ukuran = 20, string $kelas = ''): string
     );
 }
 
-/**
- * Institution logos: Universitas Pendidikan Ganesha, then Program Studi Sistem Informasi
- * (transparent PNGs in aset/gambar/, 160 px source).
- */
-function logo_institusi(int $tinggi = 40, string $kelas = ''): string
-{
-    $logo = [
-        'gambar/logo-undiksha.png' => 'Logo Universitas Pendidikan Ganesha',
-        'gambar/logo-si.png'       => 'Logo Program Studi Sistem Informasi',
-    ];
-    $html = '';
-    foreach ($logo as $berkas => $alt) {
-        $html .= sprintf(
-            '<img src="%s" alt="%s" width="%3$d" height="%3$d" class="%4$s">',
-            e(aset($berkas)),
-            e($alt),
-            $tinggi,
-            e($kelas)
-        );
-    }
-    return $html;
-}
-
-/** RAMS brand mark: award icon in a rounded square using the theme's primary colour. */
-function logo_rams(int $tinggi = 28): string
+/** Logo image from aset/gambar/ (transparent 160 px PNG) at a square size. */
+function gambar_logo(string $berkas, string $alt, int $tinggi, string $kelas = ''): string
 {
     return sprintf(
-        '<svg height="%1$d" width="%1$d" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
-        . '<rect width="32" height="32" rx="8" fill="var(--primary-color)"/>'
-        . '<g transform="translate(4 4)" stroke="#fff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-        . '%2$s</g></svg>',
+        '<img src="%s" alt="%s" width="%3$d" height="%3$d" class="%4$s">',
+        e(aset('gambar/' . $berkas)),
+        e($alt),
         $tinggi,
-        IKON_JALUR['prestasi']
+        e($kelas)
     );
+}
+
+/** Brand mark: the Program Studi Sistem Informasi logo (header, sidebar, favicon). */
+function logo_si(int $tinggi = 28, string $kelas = ''): string
+{
+    return gambar_logo('logo-si.png', 'Logo Program Studi Sistem Informasi', $tinggi, $kelas);
+}
+
+/** Universitas Pendidikan Ganesha logo: shown only on the login / sign-up pages. */
+function logo_undiksha(int $tinggi = 40, string $kelas = ''): string
+{
+    return gambar_logo('logo-undiksha.png', 'Logo Universitas Pendidikan Ganesha', $tinggi, $kelas);
 }

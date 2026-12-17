@@ -32,7 +32,7 @@ $kelas_body = 'layout-border svgstroke-a layout-default rightbar-hide' . ($tata_
 	<meta name="description" content="<?= e(NAMA_LENGKAP_APLIKASI) ?>">
 	<title><?= e($judul_halaman) ?> · <?= e(NAMA_APLIKASI) ?></title>
 
-	<link rel="icon" type="image/svg+xml" href="<?= e(aset('gambar/logo.svg')) ?>">
+	<link rel="icon" type="image/png" href="<?= e(aset('gambar/logo-si.png')) ?>">
 
 	<!-- Apply the saved light/dark theme before first paint -->
 	<script nonce="<?= e(csp_nonce()) ?>">document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('rams-tema') === 'dark' ? 'dark' : 'light');</script>
@@ -55,18 +55,18 @@ $kelas_body = 'layout-border svgstroke-a layout-default rightbar-hide' . ($tata_
 		<!-- start: project logo -->
 		<div class="px-xl-5 px-4 auth-header" data-bs-theme="none">
 			<a href="<?= e(url('index.php')) ?>" class="brand-icon text-decoration-none d-flex align-items-center" title="<?= e(NAMA_LENGKAP_APLIKASI) ?>">
-				<?= logo_rams(32) ?>
+				<?= logo_si(32) ?>
 				<span class="fw-bold ps-2 fs-5 text-gradient"><?= e(NAMA_APLIKASI) ?></span>
 			</a>
-			<!-- Institution logos here only while the illustration panel is hidden (below lg) -->
-			<div class="ms-auto d-flex d-lg-none gap-2"><?= logo_institusi(36) ?></div>
+			<!-- University logo here only while the illustration panel is hidden (below lg) -->
+			<div class="ms-auto d-flex d-lg-none"><?= logo_undiksha(36) ?></div>
 		</div>
 
 		<!-- start: illustration -->
 		<aside class="px-xl-5 px-4 auth-aside">
 			<div class="ilustrasi-auth">
 				<div class="institusi-auth">
-					<div class="d-flex gap-2"><?= logo_institusi(64) ?></div>
+					<div class="d-flex gap-2"><?= logo_undiksha(64) ?><?= logo_si(64) ?></div>
 					<div class="small lh-sm">
 						<div class="fw-semibold">Program Studi Sistem Informasi</div>
 						<div class="text-muted">Universitas Pendidikan Ganesha</div>
